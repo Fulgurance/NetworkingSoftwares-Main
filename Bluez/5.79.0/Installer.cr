@@ -50,8 +50,6 @@ class Target < ISM::Software
     def deploy
         super
 
-        runChownCommand("root:root /etc/bluetooth")
-        runChmodCommand("0555 /etc/bluetooth")
 
         if autoDeployServices
             if option("Openrc")

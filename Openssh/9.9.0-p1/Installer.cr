@@ -82,8 +82,6 @@ class Target < ISM::Software
     def deploy
         super
 
-        runChownCommand("root:root /etc/pam.d/sshd")
-        runChmodCommand("0644 /etc/pam.d/sshd")
 
         if autoDeployServices
             if option("Openrc")

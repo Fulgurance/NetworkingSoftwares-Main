@@ -35,8 +35,6 @@ class Target < ISM::Software
     def deploy
         super
 
-        runChownCommand("root:root /var/lib/dhcpcd")
-        runChmodCommand("0700 /var/lib/dhcpcd")
 
         if autoDeployServices
             if option("Openrc")

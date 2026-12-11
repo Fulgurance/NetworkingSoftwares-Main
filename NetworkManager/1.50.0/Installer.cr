@@ -59,8 +59,6 @@ class Target < ISM::Software
     def deploy
         super
 
-        runChownCommand("root:root /etc/NetworkManager/dispatcher.d/10-openrc-status")
-        runChmodCommand("+x /etc/NetworkManager/dispatcher.d/10-openrc-status")
 
         if autoDeployServices
             if option("Openrc")
