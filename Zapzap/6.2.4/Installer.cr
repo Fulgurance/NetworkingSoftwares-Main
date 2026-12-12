@@ -10,7 +10,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        runPythonCommand(   arguments: "setup.py install --prefix #{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}",
+        runPythonCommand(   arguments: "setup.py install --root #{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} --install-scripts /usr/bin --single-version-externally-managed",
                             path: buildDirectoryPath)
 
         makeDirectory("#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr")
@@ -18,12 +18,6 @@ class Target < ISM::Software
         moveFile(   path:       "#{buildDirectoryPath}/share",
                     newPath:    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr/share")
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d")
-
-        pythonData = <<-CODE
-        pathappend /usr/lib/python#{softwareMajorVersion("@ProgrammingLanguages-Main:Python")}.#{softwareMinorVersion("@ProgrammingLanguages-Main:Python")}/site-packages/zapzap-#{majorVersion}.#{minorVersion}-py#{softwareMajorVersion("@ProgrammingLanguages-Main:Python")}.#{softwareMinorVersion("@ProgrammingLanguages-Main:Python")}.egg PYTHONPATH
-        CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/python.sh",pythonData)
     end
 
 end
