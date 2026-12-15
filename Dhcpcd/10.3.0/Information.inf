@@ -16,18 +16,16 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
-    active: false
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
     kernelDependencies:
 
     name: Llvm
     description: Enable llvm support
-    active: false
     dependencies:
         @ProgrammingLanguagess-Main:Llvm>=16.0.5(Clang)
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

@@ -22,14 +22,12 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
-    active: false
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
     kernelDependencies:
 
     name: Desktop-File-Utils
     description: Enable desktop-file-utils support to run update-desktop-database
-    active: false
     dependencies:
         @Utilities-Main:Desktop-File-Utils>=0.26.0
     kernelDependencies:
@@ -43,18 +41,16 @@ OPTIONS
 
     name: Libxml2
     description: Enable libxml2 support (required for NetworkManager)
-    active: false
     dependencies:
         @BaseLibraries-Main:Libxml2>=2.10.4
     kernelDependencies:
 
     name: Qtbase
     description: Enable qtbase support
-    active: false
     dependencies:
         @QtLibraries-Main:Qtbase>=5.0.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

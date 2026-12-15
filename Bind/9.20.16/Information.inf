@@ -16,14 +16,12 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Json-C
     description: Enable json-c support
-    active: false
     dependencies:
         @BaseLibraries-Main:Json-C>=0.17.0
     kernelDependencies:
 
     name: Libcap
     description: Enable libcap support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libcap>=2.69.0(Linux-Pam)
     kernelDependencies:
@@ -36,5 +34,5 @@ OPTIONS
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

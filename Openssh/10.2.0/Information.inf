@@ -16,7 +16,6 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
-    active: false
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
     kernelDependencies:
@@ -30,18 +29,16 @@ OPTIONS
 
     name: Xorg-Applications
     description: Enable xorg-applications support
-    active: false
     dependencies:
         @XorgBase-Main:Xorg-Applications>=0.0.0
     kernelDependencies:
 
     name: Krb5
     description: Enable krb5 support
-    active: false
     dependencies:
         @NetworkingSoftwares-Main:Krb5>=1.21.2
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES
