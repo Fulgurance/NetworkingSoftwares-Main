@@ -1,0 +1,18 @@
+ID
+    Gdbus-Musl
+AUTHOR
+    Guðni Már Gilbert <gudni.m.g@gmail.com>
+DATE
+    2024-11-02
+TITLE
+    gdbus: define MAX_INPUT for musl
+DESCRIPTION
+    Changes gdbus/object.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    5dbbae8193987abaf8db982435aeac9ba6f69e5491d5c553985fce13d5b548929c0a363341a45708ea7e6d7dc656d6d9c3f4669ab860ea038df43c29f2b70796
+ORDER
+    10
+STRIPLEVEL
+    1

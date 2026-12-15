@@ -1,0 +1,18 @@
+ID
+    Fix-Iwlist-Scanning
+REFERENCEURL
+    https://bugs.archlinux.org/task/15363
+DATE
+    2016-09-03
+TITLE
+    This patch fixes an issue where iwlist scan is not able to print the
+DESCRIPTION
+    This patch fixes an issue where iwlist scan is not able to print the
+UPSTREAMSTATUS
+    Backport
+CHECKSUM
+    29d0fdf874524c36d03061650955dc2075fd15c9dd83349506be2b70fb083bffd102c52e30db4446f700a874f8002568dd5ae86396b4e70bc4163b75845dc878
+ORDER
+    10
+STRIPLEVEL
+    1

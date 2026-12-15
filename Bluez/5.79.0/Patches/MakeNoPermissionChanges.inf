@@ -1,0 +1,14 @@
+ID
+    MakeNoPermissionChanges
+TITLE
+    Make No Permission Changes
+DESCRIPTION
+    Changes Makefile.am.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    ea0540dabfd4a7a16d65810e7036ddf4038250d19f124d270d5a54e7f2913af31cc3769b879457f6f9b1c29defa1424abd22ba637986f0a5f85b8356aff4a4e7
+ORDER
+    20
+STRIPLEVEL
+    1
