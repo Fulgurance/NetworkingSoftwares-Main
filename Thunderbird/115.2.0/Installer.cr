@@ -39,7 +39,10 @@ class Target < ISM::Software
 
         runPythonCommand(   arguments:      "./mach configure",
                             path:           buildDirectoryPath,
-                            environment:    {   "PATH" => "${LLVM_DIR}/bin:$PATH",
+                            environment:    {   "CC" => "${LLVM_DIR}/bin/clang",
+                                                "CXX" => "${LLVM_DIR}/bin/clang++",
+                                                "CLANG_PATH" => "${LLVM_DIR}/bin/clang",
+                                                "LIBCLANG_PATH" => "${LLVM_DIR}/lib",
                                                 "MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE" => "none",
                                                 "MOZBUILD_STATE_PATH" => "mozbuild"})
     end
