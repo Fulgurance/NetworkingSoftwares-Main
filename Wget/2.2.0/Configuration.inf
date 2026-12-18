@@ -22,3 +22,135 @@ FILES
         values:
             on
             off
+
+        keyword: quiet
+        description: Quiet
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: verbose
+        description: Verbose
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: debug
+        description: Debug
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: continue
+        description: Continue
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: spider
+        description: Spider
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: force-directories
+        description: Force directories
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: adjust-extension
+        description: Adjust extension
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: convert-links
+        description: Convert links
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: page-requisites
+        description: Page requisites
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: robots
+        description: Robots
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: https-only
+        description: Https only
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: use-server-timestamps
+        description: Use server timestamps
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: timeout
+        description: Timeout
+        type: integer
+        minimum: 0
+
+        keyword: wait
+        description: Wait
+        type: integer
+        minimum: 0
+
+        keyword: waitretry
+        description: Waitretry
+        type: integer
+        minimum: 0
+
+        keyword: read-timeout
+        description: Read timeout
+        type: integer
+        minimum: 0
+
+        keyword: connect-timeout
+        description: Connect timeout
+        type: integer
+        minimum: 0
+
+        keyword: dns-timeout
+        description: Dns timeout
+        type: integer
+        minimum: 0
+
+        keyword: max-threads
+        description: Max threads
+        type: integer
+        minimum: 0
+
+        keyword: level
+        description: Level
+        type: integer
+        minimum: 0
+
+        keyword: user-agent
+        description: User agent
+        type: string
+
+        keyword: accept
+        description: Accept
+        type: string
+
+        keyword: reject
+        description: Reject
+        type: string
+
+        keyword: domains
+        description: Domains
+        type: string
+
+        keyword: exclude-domains
+        description: Exclude domains
+        type: string

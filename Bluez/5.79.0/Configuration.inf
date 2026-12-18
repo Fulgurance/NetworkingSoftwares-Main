@@ -34,7 +34,395 @@ FILES
         description: Allow pairing without an agent
         type: boolean
 
+        keyword: Class
+        section: General
+        description: Class
+        type: string
+
+        keyword: DeviceID
+        section: General
+        description: Device id
+        type: string
+
+        keyword: ReverseServiceDiscovery
+        section: General
+        description: Reverse service discovery
+        type: boolean
+
+        keyword: NameResolving
+        section: General
+        description: Name resolving
+        type: boolean
+
+        keyword: MaxControllers
+        section: General
+        description: Max controllers
+        type: integer
+        minimum: 0
+
+        keyword: MultiProfile
+        section: General
+        description: Multi profile
+        type: enumeration
+        values:
+            off
+            single
+            multiple
+
+        keyword: FastConnectable
+        section: General
+        description: Fast connectable
+        type: boolean
+
+        keyword: Privacy
+        section: General
+        description: Privacy
+        type: string
+
+        keyword: JustWorksRepairing
+        section: General
+        description: Just works repairing
+        type: enumeration
+        values:
+            never
+            confirm
+            always
+
+        keyword: TemporaryTimeout
+        section: General
+        description: Temporary timeout
+        type: integer
+        minimum: 0
+
+        keyword: RefreshDiscovery
+        section: General
+        description: Refresh discovery
+        type: boolean
+
+        keyword: SecureConnections
+        section: General
+        description: Secure connections
+        type: enumeration
+        values:
+            off
+            on
+            only
+
+        keyword: Experimental
+        section: General
+        description: Experimental
+        type: boolean
+
+        keyword: RemoteNameRequestRetryDelay
+        section: General
+        description: Remote name request retry delay
+        type: integer
+        minimum: 0
+
         keyword: AutoEnable
         section: Policy
         description: Automatically enable controllers
         type: boolean
+
+        keyword: ReconnectUUIDs
+        section: Policy
+        description: Reconnect uuids
+        type: list
+
+        keyword: ReconnectAttempts
+        section: Policy
+        description: Reconnect attempts
+        type: integer
+        minimum: 0
+
+        keyword: ReconnectIntervals
+        section: Policy
+        description: Reconnect intervals
+        type: list
+
+        keyword: ResumeDelay
+        section: Policy
+        description: Resume delay
+        type: integer
+        minimum: 0
+
+        keyword: PageScanType
+        section: BR
+        description: Page scan type
+        type: integer
+        minimum: 0
+
+        keyword: PageScanInterval
+        section: BR
+        description: Page scan interval
+        type: integer
+        minimum: 0
+
+        keyword: PageScanWindow
+        section: BR
+        description: Page scan window
+        type: integer
+        minimum: 0
+
+        keyword: InquiryScanType
+        section: BR
+        description: Inquiry scan type
+        type: integer
+        minimum: 0
+
+        keyword: InquiryScanInterval
+        section: BR
+        description: Inquiry scan interval
+        type: integer
+        minimum: 0
+
+        keyword: InquiryScanWindow
+        section: BR
+        description: Inquiry scan window
+        type: integer
+        minimum: 0
+
+        keyword: LinkSupervisionTimeout
+        section: BR
+        description: Link supervision timeout
+        type: integer
+        minimum: 0
+
+        keyword: PageTimeout
+        section: BR
+        description: Page timeout
+        type: integer
+        minimum: 0
+
+        keyword: MinSniffInterval
+        section: BR
+        description: Min sniff interval
+        type: integer
+        minimum: 0
+
+        keyword: MaxSniffInterval
+        section: BR
+        description: Max sniff interval
+        type: integer
+        minimum: 0
+
+        keyword: MinAdvertisementInterval
+        section: LE
+        description: Min advertisement interval
+        type: integer
+        minimum: 0
+
+        keyword: MaxAdvertisementInterval
+        section: LE
+        description: Max advertisement interval
+        type: integer
+        minimum: 0
+
+        keyword: MultiAdvertisementRotationInterval
+        section: LE
+        description: Multi advertisement rotation interval
+        type: integer
+        minimum: 0
+
+        keyword: ScanIntervalAutoConnect
+        section: LE
+        description: Scan interval auto connect
+        type: integer
+        minimum: 0
+
+        keyword: ScanWindowAutoConnect
+        section: LE
+        description: Scan window auto connect
+        type: integer
+        minimum: 0
+
+        keyword: ScanIntervalSuspend
+        section: LE
+        description: Scan interval suspend
+        type: integer
+        minimum: 0
+
+        keyword: ScanWindowSuspend
+        section: LE
+        description: Scan window suspend
+        type: integer
+        minimum: 0
+
+        keyword: ScanIntervalDiscovery
+        section: LE
+        description: Scan interval discovery
+        type: integer
+        minimum: 0
+
+        keyword: ScanWindowDiscovery
+        section: LE
+        description: Scan window discovery
+        type: integer
+        minimum: 0
+
+        keyword: ScanIntervalAdvMonitor
+        section: LE
+        description: Scan interval adv monitor
+        type: integer
+        minimum: 0
+
+        keyword: ScanWindowAdvMonitor
+        section: LE
+        description: Scan window adv monitor
+        type: integer
+        minimum: 0
+
+        keyword: ScanIntervalConnect
+        section: LE
+        description: Scan interval connect
+        type: integer
+        minimum: 0
+
+        keyword: ScanWindowConnect
+        section: LE
+        description: Scan window connect
+        type: integer
+        minimum: 0
+
+        keyword: MinConnectionInterval
+        section: LE
+        description: Min connection interval
+        type: integer
+        minimum: 0
+
+        keyword: MaxConnectionInterval
+        section: LE
+        description: Max connection interval
+        type: integer
+        minimum: 0
+
+        keyword: ConnectionLatency
+        section: LE
+        description: Connection latency
+        type: integer
+        minimum: 0
+
+        keyword: ConnectionSupervisionTimeout
+        section: LE
+        description: Connection supervision timeout
+        type: integer
+        minimum: 0
+
+        keyword: Autoconnecttimeout
+        section: LE
+        description: Autoconnecttimeout
+        type: integer
+        minimum: 0
+
+        keyword: AdvMonAllowlistScanDuration
+        section: LE
+        description: Adv mon allowlist scan duration
+        type: integer
+        minimum: 0
+
+        keyword: AdvMonNoFilterScanDuration
+        section: LE
+        description: Adv mon no filter scan duration
+        type: integer
+        minimum: 0
+
+        keyword: EnableAdvMonInterleaveScan
+        section: LE
+        description: Interleave advertisement monitoring scans
+        type: enumeration
+        values:
+            0
+            1
+
+        keyword: Cache
+        section: GATT
+        description: Cache
+        type: enumeration
+        values:
+            always
+            yes
+            no
+
+        keyword: KeySize
+        section: GATT
+        description: Minimum encryption key size in bytes, or zero for no minimum
+        type: enumeration
+        values:
+            0
+            7
+            8
+            9
+            10
+            11
+            12
+            13
+            14
+            15
+            16
+
+        keyword: ExchangeMTU
+        section: GATT
+        description: Maximum transmission unit in bytes
+        type: integer
+        minimum: 23
+        maximum: 517
+
+        keyword: Channels
+        section: GATT
+        description: Number of ATT channels
+        type: integer
+        minimum: 1
+        maximum: 6
+
+        keyword: Encryption
+        section: CSIS
+        description: Encryption
+        type: boolean
+
+        keyword: Size
+        section: CSIS
+        description: Size
+        type: integer
+        minimum: 0
+
+        keyword: Rank
+        section: CSIS
+        description: Rank
+        type: integer
+        minimum: 0
+
+        keyword: Client
+        section: CSIS
+        description: Client
+        type: boolean
+
+        keyword: SessionMode
+        section: AVDTP
+        description: Session mode
+        type: enumeration
+        values:
+            basic
+            ertm
+
+        keyword: StreamMode
+        section: AVDTP
+        description: Stream mode
+        type: enumeration
+        values:
+            basic
+            streaming
+
+        keyword: VolumeWithoutTarget
+        section: AVRCP
+        description: Volume without target
+        type: boolean
+
+        keyword: VolumeCategory
+        section: AVRCP
+        description: Volume category
+        type: boolean
+
+        keyword: RSSISamplingPeriod
+        section: AdvMon
+        description: Rssisampling period
+        type: string

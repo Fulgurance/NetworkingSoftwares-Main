@@ -22,3 +22,76 @@ FILES
         keyword: KPROPD_OPTS
         description: Additional daemon arguments
         type: string
+
+    path: /etc/krb5.conf
+    description: Kerberos client defaults
+    format: kerberos
+    creatable: true
+    entries:
+
+        keyword: default_realm
+        section: libdefaults
+        description: Kerberos realm used for unqualified names
+        type: string
+
+        keyword: dns_lookup_kdc
+        section: libdefaults
+        description: Find key distribution centres using DNS
+        type: boolean
+
+        keyword: dns_lookup_realm
+        section: libdefaults
+        description: Discover realm names using DNS
+        type: boolean
+
+        keyword: rdns
+        section: libdefaults
+        description: Use reverse DNS for service names
+        type: boolean
+
+        keyword: canonicalize
+        section: libdefaults
+        description: Accept a canonical client principal
+        type: boolean
+
+        keyword: forwardable
+        section: libdefaults
+        description: Request forwardable tickets
+        type: boolean
+
+        keyword: proxiable
+        section: libdefaults
+        description: Request proxiable tickets
+        type: boolean
+
+        keyword: noaddresses
+        section: libdefaults
+        description: Request tickets without network addresses
+        type: boolean
+
+        keyword: ticket_lifetime
+        section: libdefaults
+        description: Default ticket lifetime
+        type: string
+
+        keyword: renew_lifetime
+        section: libdefaults
+        description: Ticket renewal lifetime
+        type: string
+
+        keyword: clockskew
+        section: libdefaults
+        description: Maximum clock difference in seconds
+        type: integer
+        minimum: 0
+
+        keyword: udp_preference_limit
+        section: libdefaults
+        description: Largest request to send over UDP first
+        type: integer
+        minimum: 0
+
+        keyword: kdc_timesync
+        section: libdefaults
+        description: Compensate for the time difference with the KDC
+        type: integer

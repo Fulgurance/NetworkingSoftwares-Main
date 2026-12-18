@@ -6,3 +6,196 @@ FILES
         keyword: DNSMASQ_OPTS
         description: Additional daemon arguments
         type: string
+
+    path: /etc/dnsmasq.conf
+    description: DNS and DHCP server
+    format: dnsmasq
+    creatable: true
+    entries:
+
+        keyword: port
+        minimum: 0
+        maximum: 65535
+        description: DNS listening port, or zero to disable DNS
+        type: integer
+
+        keyword: cache-size
+        description: Number of cached DNS records
+        type: integer
+        minimum: 0
+
+        keyword: local-ttl
+        description: Lifetime of local records in seconds
+        type: integer
+        minimum: 0
+
+        keyword: domain-needed
+        description: Keep unqualified names local
+        type: flag
+
+        keyword: bogus-priv
+        description: Keep private reverse lookups local
+        type: flag
+
+        keyword: strict-order
+        description: Query nameservers in their configured order
+        type: flag
+
+        keyword: expand-hosts
+        description: Add the local domain to simple hostnames
+        type: flag
+
+        keyword: domain
+        description: Local domain and optional address range
+        type: string
+
+        keyword: no-resolv
+        description: Ignore nameservers in resolv.conf
+        type: flag
+
+        keyword: no-hosts
+        description: Ignore the system hosts file
+        type: flag
+
+        keyword: resolv-file
+        description: File supplying upstream nameservers
+        type: path
+
+        keyword: log-queries
+        description: Log DNS queries
+        type: flag
+
+        keyword: log-dhcp
+        description: Log DHCP transactions
+        type: flag
+
+        keyword: dhcp-lease-max
+        description: Maximum number of DHCP leases
+        type: integer
+        minimum: 1
+
+        keyword: dhcp-leasefile
+        description: DHCP lease database
+        type: path
+
+        keyword: dhcp-authoritative
+        description: Act as the authoritative DHCP server
+        type: flag
+
+        keyword: bind-interfaces
+        description: Bind only to selected network interfaces
+        type: flag
+
+        keyword: enable-ra
+        description: Send IPv6 router advertisements
+        type: flag
+
+        keyword: read-ethers
+        description: Read static assignments from the ethers file
+        type: flag
+
+        keyword: no-negcache
+        description: No negcache
+        type: flag
+
+        keyword: no-poll
+        description: No poll
+        type: flag
+
+        keyword: dhcp-rapid-commit
+        description: Dhcp rapid commit
+        type: flag
+
+        keyword: dnssec
+        description: Dnssec
+        type: flag
+
+        keyword: interface
+        description: Interface
+        type: string
+        multiple: true
+
+        keyword: except-interface
+        description: Except interface
+        type: string
+        multiple: true
+
+        keyword: server
+        description: Server
+        type: string
+        multiple: true
+
+        keyword: local
+        description: Local
+        type: string
+        multiple: true
+
+        keyword: address
+        description: Address
+        type: string
+        multiple: true
+
+        keyword: dhcp-range
+        description: Dhcp range
+        type: string
+        multiple: true
+
+        keyword: dhcp-host
+        description: Dhcp host
+        type: string
+        multiple: true
+
+        keyword: dhcp-option
+        description: Dhcp option
+        type: string
+        multiple: true
+
+        keyword: dhcp-option-force
+        description: Dhcp option force
+        type: string
+        multiple: true
+
+        keyword: dhcp-ignore
+        description: Dhcp ignore
+        type: string
+        multiple: true
+
+        keyword: dhcp-boot
+        description: Dhcp boot
+        type: string
+        multiple: true
+
+        keyword: no-dhcp-interface
+        description: No dhcp interface
+        type: string
+        multiple: true
+
+        keyword: cname
+        description: Cname
+        type: string
+        multiple: true
+
+        keyword: srv-host
+        description: Srv host
+        type: string
+        multiple: true
+
+        keyword: mx-host
+        description: Mx host
+        type: string
+        multiple: true
+
+        keyword: ptr-record
+        description: Ptr record
+        type: string
+        multiple: true
+
+        keyword: listen-address
+        description: Address on which to accept DNS queries
+        type: address
+        multiple: true
+
+        keyword: addn-hosts
+        description: Extra hosts file
+        type: path
+        multiple: true

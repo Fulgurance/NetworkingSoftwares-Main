@@ -22,3 +22,91 @@ FILES
         values:
             on
             off
+
+        keyword: robots
+        description: Robots
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: passive_ftp
+        description: Passive ftp
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: use_proxy
+        description: Use proxy
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: dirstruct
+        description: Dirstruct
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: backup_converted
+        description: Backup converted
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: follow_ftp
+        description: Follow ftp
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: iri
+        description: Iri
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: httpsonly
+        description: Httpsonly
+        type: boolean
+        enabledValue: on
+        disabledValue: off
+
+        keyword: waitretry
+        description: Waitretry
+        type: integer
+        minimum: 0
+
+        keyword: wait
+        description: Wait
+        type: integer
+        minimum: 0
+
+        keyword: reclevel
+        description: Reclevel
+        type: integer
+        minimum: 0
+
+        keyword: timeout
+        description: Timeout
+        type: integer
+        minimum: 0
+
+        keyword: quota
+        description: Quota
+        type: string
+
+        keyword: localencoding
+        description: Localencoding
+        type: string
+
+        keyword: remoteencoding
+        description: Remoteencoding
+        type: string
+
+        keyword: prefer-family
+        description: Preferred network protocol
+        type: enumeration
+        values:
+            IPv4
+            IPv6
+            none

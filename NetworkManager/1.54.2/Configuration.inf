@@ -14,6 +14,80 @@ FILES
             systemd-resolved
             none
 
+        keyword: plugins
+        section: main
+        description: Settings plugins in loading order
+        type: list
+
+        keyword: dhcp
+        section: main
+        description: DHCP client implementation
+        type: enumeration
+        values:
+            internal
+            dhclient
+            dhcpcd
+
+        keyword: hostname-mode
+        section: main
+        description: How to manage the transient hostname
+        type: enumeration
+        values:
+            default
+            dhcp
+            none
+
+        keyword: rc-manager
+        section: main
+        description: How to update resolv.conf
+        type: enumeration
+        values:
+            auto
+            symlink
+            file
+            resolvconf
+            netconfig
+            unmanaged
+
+        keyword: systemd-resolved
+        section: main
+        description: Send DNS configuration to systemd-resolved
+        type: boolean
+
+        keyword: auth-polkit
+        section: main
+        description: Authorization policy for network changes
+        type: enumeration
+        values:
+            true
+            false
+            root-only
+
+        keyword: firewall-backend
+        section: main
+        description: Firewall implementation for shared connections
+        type: enumeration
+        values:
+            iptables
+            nftables
+            none
+
+        keyword: autoconnect-retries-default
+        section: main
+        description: Default number of automatic connection attempts
+        type: integer
+        minimum: 0
+
+        keyword: no-auto-default
+        section: main
+        description: Devices excluded from automatic wired connections
+        type: list
+
+        keyword: ignore-carrier
+        section: main
+        description: Devices allowed to operate without a carrier
+        type: list
+
         keyword: level
         section: logging
         description: Logging detail level
@@ -27,8 +101,57 @@ FILES
             DEBUG
             TRACE
 
+        keyword: domains
+        section: logging
+        description: Log domains and optional levels
+        type: list
+
+        keyword: backend
+        section: logging
+        description: Logging destination
+        type: enumeration
+        values:
+            syslog
+            journal
+
+        keyword: audit
+        section: logging
+        description: Record changes to network settings
+        type: boolean
+
         keyword: interval
         section: connectivity
         description: Seconds between connectivity checks
         type: integer
         minimum: 0
+
+        keyword: enabled
+        section: connectivity
+        description: Enable connectivity checks
+        type: boolean
+
+        keyword: uri
+        section: connectivity
+        description: Address used to test connectivity
+        type: string
+
+        keyword: response
+        section: connectivity
+        description: Expected response from the connectivity probe
+        type: string
+
+        keyword: timeout
+        section: connectivity
+        description: Connectivity check timeout in seconds
+        type: integer
+        minimum: 1
+
+        keyword: unmanaged-devices
+        section: keyfile
+        description: Devices excluded from management
+        type: string
+
+        keyword: managed
+        section: ifupdown
+        description: Manage interfaces listed in the interfaces file
+        type: boolean

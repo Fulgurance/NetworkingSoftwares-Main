@@ -1,7 +1,7 @@
 FILES
     path: /etc/ssh/sshd_config
     description: SSH server
-    format: directive
+    format: sshserver
     entries:
         keyword: Port
         description: TCP port for incoming connections
@@ -69,9 +69,390 @@ FILES
         type: integer
         minimum: 0
 
+        keyword: AddressFamily
+        description: Select IPv4, IPv6 or both
+        type: enumeration
+        values:
+            any
+            inet
+            inet6
+
+        keyword: FingerprintHash
+        description: Hash algorithm used for key fingerprints
+        type: enumeration
+        values:
+            sha256
+            md5
+
+        keyword: LogLevel
+        description: Logging detail
+        type: enumeration
+        values:
+            QUIET
+            FATAL
+            ERROR
+            INFO
+            VERBOSE
+            DEBUG
+            DEBUG1
+            DEBUG2
+            DEBUG3
+
+        keyword: TCPKeepAlive
+        description: Send TCP keepalive packets
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: KbdInteractiveAuthentication
+        description: Allow keyboard-interactive authentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: HostbasedAuthentication
+        description: Allow host-based authentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: RequiredRSASize
+        description: Minimum RSA key length in bits
+        type: integer
+        minimum: 1
+
+        keyword: SyslogFacility
+        description: Destination facility for log messages
+        type: enumeration
+        values:
+            DAEMON
+            USER
+            AUTH
+            LOCAL0
+            LOCAL1
+            LOCAL2
+            LOCAL3
+            LOCAL4
+            LOCAL5
+            LOCAL6
+            LOCAL7
+
+        keyword: GSSAPIAuthentication
+        description: Gssapiauthentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: StreamLocalBindUnlink
+        description: Stream local bind unlink
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: Ciphers
+        description: Ciphers
+        type: list
+
+        keyword: MACs
+        description: Macs
+        type: list
+
+        keyword: KexAlgorithms
+        description: Kex algorithms
+        type: list
+
+        keyword: HostKeyAlgorithms
+        description: Host key algorithms
+        type: list
+
+        keyword: PubkeyAcceptedAlgorithms
+        description: Pubkey accepted algorithms
+        type: list
+
+        keyword: HostbasedAcceptedAlgorithms
+        description: Hostbased accepted algorithms
+        type: list
+
+        keyword: CASignatureAlgorithms
+        description: Casignature algorithms
+        type: list
+
+        keyword: IPQoS
+        description: Ipqo s
+        type: string
+
+        keyword: RekeyLimit
+        description: Rekey limit
+        type: string
+
+        keyword: ChannelTimeout
+        description: Channel timeout
+        type: string
+
+        keyword: LogVerbose
+        description: Log verbose
+        type: string
+
+        keyword: MaxSessions
+        description: Maximum sessions per network connection
+        type: integer
+        minimum: 0
+
+        keyword: PermitEmptyPasswords
+        description: Permit accounts with empty passwords
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PermitTTY
+        description: Allow pseudo-terminal allocation
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PermitTunnel
+        description: Allow tunnel devices
+        type: enumeration
+        values:
+            yes
+            no
+            point-to-point
+            ethernet
+
+        keyword: GatewayPorts
+        description: Permit remote forwarding on non-loopback addresses
+        type: enumeration
+        values:
+            yes
+            no
+            clientspecified
+
+        keyword: AllowStreamLocalForwarding
+        description: Allow forwarding through Unix sockets
+        type: enumeration
+        values:
+            yes
+            no
+            all
+            local
+            remote
+
+        keyword: DisableForwarding
+        description: Disable all forwarding features
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: UseDNS
+        description: Look up remote hostnames
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: StrictModes
+        description: Check file ownership and permissions before login
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PubkeyAuthentication
+        description: Accept public key authentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: X11DisplayOffset
+        description: First display number for X11 forwarding
+        type: integer
+        minimum: 0
+
+        keyword: X11UseLocalhost
+        description: Restrict the X11 proxy to loopback
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: IgnoreRhosts
+        description: Ignore per-user host trust files
+        type: enumeration
+        values:
+            yes
+            no
+            shosts-only
+
+        keyword: Banner
+        description: Banner file path or none
+        type: string
+
+        keyword: MaxStartups
+        description: Limit concurrent unauthenticated connections
+        type: string
+
+        keyword: AuthorizedKeysFile
+        description: Files containing authorized public keys
+        type: string
+
+        keyword: PermitUserRC
+        description: Permit user rc
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PrintLastLog
+        description: Print last log
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: IgnoreUserKnownHosts
+        description: Ignore user known hosts
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: HostbasedUsesNameFromPacketOnly
+        description: Hostbased uses name from packet only
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: GSSAPICleanupCredentials
+        description: Gssapicleanup credentials
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: GSSAPIStrictAcceptorCheck
+        description: Gssapistrict acceptor check
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: KerberosAuthentication
+        description: Kerberos authentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: KerberosGetAFSToken
+        description: Kerberos get afstoken
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: KerberosOrLocalPasswd
+        description: Kerberos or local passwd
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: KerberosTicketCleanup
+        description: Kerberos ticket cleanup
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ExposeAuthInfo
+        description: Expose auth info
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: Compression
+        description: Compression
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PidFile
+        description: Pid file
+        type: string
+
+        keyword: RevokedKeys
+        description: Revoked keys
+        type: string
+
+        keyword: TrustedUserCAKeys
+        description: Trusted user cakeys
+        type: string
+
+        keyword: PerSourceMaxStartups
+        description: Per source max startups
+        type: string
+
+        keyword: PerSourceNetBlockSize
+        description: Per source net block size
+        type: string
+
+        keyword: UnusedConnectionTimeout
+        description: Unused connection timeout
+        type: string
+
+        keyword: VersionAddendum
+        description: Version addendum
+        type: string
+
+        keyword: AuthorizedPrincipalsFile
+        description: Authorized principals file
+        type: string
+
+        keyword: AuthenticationMethods
+        description: Authentication methods
+        type: string
+
+        keyword: AcceptEnv
+        description: Accept env
+        type: string
+        multiple: true
+
+        keyword: AllowGroups
+        description: Allow groups
+        type: string
+        multiple: true
+
+        keyword: AllowUsers
+        description: Allow users
+        type: string
+        multiple: true
+
+        keyword: DenyGroups
+        description: Deny groups
+        type: string
+        multiple: true
+
+        keyword: DenyUsers
+        description: Deny users
+        type: string
+        multiple: true
+
+        keyword: HostKey
+        description: Host key
+        type: string
+        multiple: true
+
+        keyword: HostCertificate
+        description: Host certificate
+        type: string
+        multiple: true
+
+        keyword: PermitListen
+        description: Permit listen
+        type: string
+        multiple: true
+
+        keyword: PermitOpen
+        description: Permit open
+        type: string
+        multiple: true
+
+        keyword: ListenAddress
+        description: Listen address
+        type: string
+        multiple: true
+
     path: /etc/ssh/ssh_config
     description: SSH client
-    format: directive
+    format: sshclient
     entries:
         keyword: Port
         description: Default destination port
@@ -108,3 +489,394 @@ FILES
         default: no
         enabledValue: yes
         disabledValue: no
+
+        keyword: AddressFamily
+        description: Select IPv4, IPv6 or both
+        type: enumeration
+        values:
+            any
+            inet
+            inet6
+
+        keyword: FingerprintHash
+        description: Hash algorithm used for key fingerprints
+        type: enumeration
+        values:
+            sha256
+            md5
+
+        keyword: LogLevel
+        description: Logging detail
+        type: enumeration
+        values:
+            QUIET
+            FATAL
+            ERROR
+            INFO
+            VERBOSE
+            DEBUG
+            DEBUG1
+            DEBUG2
+            DEBUG3
+
+        keyword: TCPKeepAlive
+        description: Send TCP keepalive packets
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: KbdInteractiveAuthentication
+        description: Allow keyboard-interactive authentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PasswordAuthentication
+        description: Allow password authentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: HostbasedAuthentication
+        description: Allow host-based authentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: RequiredRSASize
+        description: Minimum RSA key length in bits
+        type: integer
+        minimum: 1
+
+        keyword: SyslogFacility
+        description: Destination facility for log messages
+        type: enumeration
+        values:
+            DAEMON
+            USER
+            AUTH
+            LOCAL0
+            LOCAL1
+            LOCAL2
+            LOCAL3
+            LOCAL4
+            LOCAL5
+            LOCAL6
+            LOCAL7
+
+        keyword: GSSAPIAuthentication
+        description: Gssapiauthentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: StreamLocalBindUnlink
+        description: Stream local bind unlink
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: Ciphers
+        description: Ciphers
+        type: list
+
+        keyword: MACs
+        description: Macs
+        type: list
+
+        keyword: KexAlgorithms
+        description: Kex algorithms
+        type: list
+
+        keyword: HostKeyAlgorithms
+        description: Host key algorithms
+        type: list
+
+        keyword: PubkeyAcceptedAlgorithms
+        description: Pubkey accepted algorithms
+        type: list
+
+        keyword: HostbasedAcceptedAlgorithms
+        description: Hostbased accepted algorithms
+        type: list
+
+        keyword: CASignatureAlgorithms
+        description: Casignature algorithms
+        type: list
+
+        keyword: IPQoS
+        description: Ipqo s
+        type: string
+
+        keyword: RekeyLimit
+        description: Rekey limit
+        type: string
+
+        keyword: ChannelTimeout
+        description: Channel timeout
+        type: string
+
+        keyword: LogVerbose
+        description: Log verbose
+        type: string
+
+        keyword: StrictHostKeyChecking
+        description: Policy for unknown or changed host keys
+        type: enumeration
+        values:
+            yes
+            no
+            ask
+            accept-new
+
+        keyword: ConnectionAttempts
+        description: Connection attempts before giving up
+        type: integer
+        minimum: 1
+
+        keyword: NumberOfPasswordPrompts
+        description: Maximum password prompts
+        type: integer
+        minimum: 0
+
+        keyword: ServerAliveCountMax
+        description: Maximum unanswered server checks
+        type: integer
+        minimum: 0
+
+        keyword: RequestTTY
+        description: Request a pseudo-terminal
+        type: enumeration
+        values:
+            yes
+            no
+            force
+            auto
+
+        keyword: HashKnownHosts
+        description: Hash hostnames in the known hosts file
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: CheckHostIP
+        description: Check destination addresses against known hosts
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: BatchMode
+        description: Disable interactive authentication prompts
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: VerifyHostKeyDNS
+        description: Verify host keys using SSHFP records
+        type: enumeration
+        values:
+            yes
+            no
+            ask
+
+        keyword: UpdateHostKeys
+        description: Accept additional host keys after authentication
+        type: enumeration
+        values:
+            yes
+            no
+            ask
+
+        keyword: PubkeyAuthentication
+        description: Use public key authentication
+        type: enumeration
+        values:
+            yes
+            no
+            unbound
+            host-bound
+
+        keyword: ControlMaster
+        description: Share multiple sessions over one connection
+        type: enumeration
+        values:
+            yes
+            no
+            ask
+            auto
+            autoask
+
+        keyword: CanonicalizeHostname
+        description: Canonicalize destination hostnames
+        type: enumeration
+        values:
+            yes
+            no
+            always
+
+        keyword: SessionType
+        description: Type of remote session
+        type: enumeration
+        values:
+            none
+            subsystem
+            default
+
+        keyword: ProxyJump
+        description: Intermediate hosts to connect through
+        type: string
+
+        keyword: User
+        description: Default remote username
+        type: string
+
+        keyword: IdentitiesOnly
+        description: Identities only
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ClearAllForwardings
+        description: Clear all forwardings
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ExitOnForwardFailure
+        description: Exit on forward failure
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: GatewayPorts
+        description: Gateway ports
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ForwardX11Trusted
+        description: Forward x11trusted
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: GSSAPIDelegateCredentials
+        description: Gssapidelegate credentials
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: StdinNull
+        description: Stdin null
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: VisualHostKey
+        description: Visual host key
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: CanonicalizeFallbackLocal
+        description: Canonicalize fallback local
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ProxyUseFdpass
+        description: Proxy use fdpass
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: EnableEscapeCommandline
+        description: Enable escape commandline
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ForkAfterAuthentication
+        description: Fork after authentication
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: IdentityAgent
+        description: Identity agent
+        type: string
+
+        keyword: ControlPath
+        description: Control path
+        type: string
+
+        keyword: ControlPersist
+        description: Control persist
+        type: string
+
+        keyword: EscapeChar
+        description: Escape char
+        type: string
+
+        keyword: BindInterface
+        description: Bind interface
+        type: string
+
+        keyword: GlobalKnownHostsFile
+        description: Global known hosts file
+        type: string
+
+        keyword: UserKnownHostsFile
+        description: User known hosts file
+        type: string
+
+        keyword: ForwardX11Timeout
+        description: Forward x11timeout
+        type: string
+
+        keyword: CertificateFile
+        description: Certificate file
+        type: string
+        multiple: true
+
+        keyword: IdentityFile
+        description: Identity file
+        type: string
+        multiple: true
+
+        keyword: SendEnv
+        description: Send env
+        type: string
+        multiple: true
+
+        keyword: LocalForward
+        description: Local forward
+        type: string
+        multiple: true
+
+        keyword: RemoteForward
+        description: Remote forward
+        type: string
+        multiple: true
+
+        keyword: DynamicForward
+        description: Dynamic forward
+        type: string
+        multiple: true
+
+        keyword: PreferredAuthentications
+        description: Preferred authentications
+        type: list
+
+        keyword: KbdInteractiveDevices
+        description: Kbd interactive devices
+        type: list
+
+        keyword: BindAddress
+        description: Bind address
+        type: address
+
+        keyword: CanonicalizeMaxDots
+        description: Canonicalize max dots
+        type: integer
+        minimum: 0
