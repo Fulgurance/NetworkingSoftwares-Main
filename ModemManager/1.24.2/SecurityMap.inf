@@ -90,3 +90,63 @@ DESCRIPTORS
     acl:
     selinux:
         label: policy
+
+    target:       /usr/share/ModemManager/connection.available.d/99-log-event
+    type:         file
+    user:         root
+    group:        root
+    mode:         0700
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/share/ModemManager/fcc-unlock.available.d/105b
+    type:         file
+    user:         root
+    group:        root
+    mode:         0700
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/share/ModemManager/fcc-unlock.available.d/1199
+    type:         file
+    user:         root
+    group:        root
+    mode:         0700
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/share/ModemManager/fcc-unlock.available.d/14c3
+    type:         file
+    user:         root
+    group:        root
+    mode:         0700
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/share/ModemManager/fcc-unlock.available.d/2c7c
+    type:         file
+    user:         root
+    group:        root
+    mode:         0700
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/share/ModemManager/modem-setup.available.d/0000:0000
+    type:         file
+    user:         root
+    group:        root
+    mode:         0700
+    capabilities:
+    acl:
+    selinux:
+        label: policy
