@@ -7,8 +7,8 @@ class Target < ISM::Software
                                     --sysconfdir=/etc       \
                                     --localstatedir=/var    \
                                     --mandir=/usr/share/man \
-                                    --disable-static",
-                                    !option("Nghttp2") ? "--disable-doh" : "",
+                                    --disable-static        \
+                                    #{option("Nghttp2") ? "" : "--disable-doh"}",
                         path:       buildDirectoryPath)
     end
 
@@ -21,7 +21,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 

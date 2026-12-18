@@ -43,12 +43,12 @@ class Target < ISM::Software
 
         runNinjaCommand(arguments:      "install",
                         path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/NetworkManager/dispatcher.d/")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/NetworkManager/dispatcher.d/")
 
         moveFile(   "#{mainWorkDirectoryPath}/10-openrc-status",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/NetworkManager/dispatcher.d/10-openrc-status")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}etc/NetworkManager/dispatcher.d/10-openrc-status")
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/NetworkManager-Init.d",

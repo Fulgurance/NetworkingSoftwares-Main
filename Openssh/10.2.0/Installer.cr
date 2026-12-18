@@ -22,18 +22,18 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/ssh")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/ssh")
 
         sshdConfigData = <<-CODE
         PermitRootLogin no
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/ssh/sshd_config",sshdConfigData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}/etc/ssh/sshd_config",sshdConfigData)
 
         if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/pam.d")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/pam.d")
 
             pamLoginData = <<-CODE
             auth      optional    pam_faildelay.so  delay=3000000
@@ -46,25 +46,25 @@ class Target < ISM::Software
             session   include     system-session
             password  include     system-password
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/pam.d/sshd",pamLoginData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}/etc/pam.d/sshd",pamLoginData)
 
-            if File.exists?("#{Ism.settings.rootPath}etc/pam.d/sshd")
+            if File.exists?("#{rootPath}etc/pam.d/sshd")
                 copyFile(   "/etc/pam.d/sshd",
-                            "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/sshd")
+                            "#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sshd")
             else
-                generateEmptyFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/sshd")
+                generateEmptyFile("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sshd")
             end
 
             sshdData = <<-CODE
             session  required    pam_loginuid.so
             session  optional    pam_elogind.so
             CODE
-            fileUpdateContent("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/sshd",sshdData)
+            fileUpdateContent("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sshd",sshdData)
 
             sshdConfigData = <<-CODE
             UsePAM yes
             CODE
-            fileUpdateContent("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/ssh/sshd_config",sshdConfigData)
+            fileUpdateContent("#{builtSoftwareDirectoryPath}#{rootPath}etc/ssh/sshd_config",sshdConfigData)
         end
 
         if option("Openrc")

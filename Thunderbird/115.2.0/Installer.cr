@@ -62,9 +62,9 @@ class Target < ISM::Software
         runPythonCommand(   arguments:      "./mach install",
                             path:           buildDirectoryPath,
                             environment:    {   "MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE" => "none",
-                                                "DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                                                "DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/applications")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/applications")
 
         thunderbirdData = <<-CODE
         [Desktop Entry]
@@ -79,12 +79,12 @@ class Target < ISM::Software
         MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;x-scheme-handler/mailto;
         StartupNotify=true
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/applications/thunderbird.desktop",thunderbirdData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/applications/thunderbird.desktop",thunderbirdData)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/pixmaps")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/pixmaps")
 
         makeLink(   target: "/usr/lib/thunderbird/chrome/icons/default/default256.png",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/pixmaps/thunderbird.png",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/pixmaps/thunderbird.png",
                     type:   :symbolicLinkByOverwrite)
     end
 

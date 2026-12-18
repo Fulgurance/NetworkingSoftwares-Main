@@ -4,13 +4,13 @@ class Target < ISM::Software
         super
 
         moveFile(   path:       "#{buildDirectoryPath}/etc",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/etc")
+                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/etc")
 
         moveFile(   path:       "#{buildDirectoryPath}/usr",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr")
+                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr")
 
         moveFile(   path:       "#{buildDirectoryPath}/var",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/var")
+                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/var")
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Nordvpn-Init.d",

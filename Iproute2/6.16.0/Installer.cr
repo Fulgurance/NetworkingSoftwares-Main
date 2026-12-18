@@ -10,7 +10,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "SBINDIR=/usr/sbin DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "SBINDIR=/usr/sbin DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 

@@ -10,15 +10,15 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "PREFIX=/usr DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "PREFIX=/usr DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
 
         dnsmasqData = <<-CODE
         DNSMASQ_OPTS="--user=dnsmasq --group=dnsmasq"
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/dnsmasq",dnsmasqData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/dnsmasq",dnsmasqData)
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Dnsmasq-Init.d",

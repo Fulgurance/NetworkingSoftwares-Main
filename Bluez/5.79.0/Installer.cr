@@ -28,14 +28,14 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/bluetooth")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/sbin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/bluetooth")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin")
 
         copyFile(   "#{buildDirectoryPath}/src/main.conf",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/bluetooth/main.conf")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}/etc/bluetooth/main.conf")
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Bluetooth-Init.d",
@@ -43,7 +43,7 @@ class Target < ISM::Software
         end
 
         makeLink(   target: "../libexec/bluetooth/bluetoothd",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/sbin/bluetoothd",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/bluetoothd",
                     type:   :symbolicLinkByOverwrite)
     end
 

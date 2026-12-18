@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         moveFile(   path:       "#{buildDirectoryPath}/usr",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr")
+                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr")
     end
 
 end

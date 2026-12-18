@@ -24,13 +24,13 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr/sbin")
+        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr/sbin")
 
-        moveFile(   "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr/bin/ifconfig",
-                    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr/sbin/ifconfig")
+        moveFile(   "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/bin/ifconfig",
+                    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/sbin/ifconfig")
     end
 
 end

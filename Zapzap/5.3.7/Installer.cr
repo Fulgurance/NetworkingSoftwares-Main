@@ -10,13 +10,13 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        runPythonCommand(   arguments: "setup.py install --root #{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} --install-scripts /usr/bin --single-version-externally-managed",
+        runPythonCommand(   arguments: "setup.py install --root #{builtSoftwareDirectoryPath}#{rootPath} --install-scripts /usr/bin --single-version-externally-managed",
                             path: buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr")
+        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr")
 
         moveFile(   path:       "#{buildDirectoryPath}/share",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr/share")
+                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/share")
 
     end
 

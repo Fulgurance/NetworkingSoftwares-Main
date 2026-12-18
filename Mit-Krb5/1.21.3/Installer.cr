@@ -23,25 +23,25 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
 
         mitKrb5kadmindData = <<-CODE
         KADMIND_OPTS=""
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/mit-krb5kadmind",mitKrb5kadmindData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/mit-krb5kadmind",mitKrb5kadmindData)
 
         mitKrb5kdcData = <<-CODE
         KDC_OPTS=""
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/mit-krb5kdc",mitKrb5kdcData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/mit-krb5kdc",mitKrb5kdcData)
 
         mitKrb5kpropdData = <<-CODE
         KPROPD_OPTS=""
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/mit-krb5kpropd",mitKrb5kpropdData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/mit-krb5kpropd",mitKrb5kpropdData)
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:  "#{workDirectoryPath}/Mit-Krb5kadmind-Init.d",

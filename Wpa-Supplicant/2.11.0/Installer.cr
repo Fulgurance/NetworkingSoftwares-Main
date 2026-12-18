@@ -52,26 +52,26 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/sbin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin")
 
         moveFile(   "#{buildDirectoryPath}/wpa_cli",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/sbin/wpa_cli")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/wpa_cli")
 
         moveFile(   "#{buildDirectoryPath}/wpa_passphrase",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/sbin/wpa_passphrase")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/wpa_passphrase")
 
         moveFile(   "#{buildDirectoryPath}/wpa_supplicant",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/sbin/wpa_supplicant")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/wpa_supplicant")
 
         if option("Dbus")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/dbus-1/system-services")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/dbus-1/system.d")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/dbus-1/system-services")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/dbus-1/system.d")
 
             moveFile(   "#{buildDirectoryPath}/dbus/fi.w1.wpa_supplicant1.service",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/dbus-1/system-services/fi.w1.wpa_supplicant1.service")
+                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/dbus-1/system-services/fi.w1.wpa_supplicant1.service")
 
             moveFile(   "#{buildDirectoryPath}/dbus/dbus-wpa_supplicant.conf",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/dbus-1/system.d/wpa_supplicant.conf")
+                        "#{builtSoftwareDirectoryPath}#{rootPath}etc/dbus-1/system.d/wpa_supplicant.conf")
         end
 
         if option("Openrc")
