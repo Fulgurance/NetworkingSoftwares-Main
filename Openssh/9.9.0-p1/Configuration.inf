@@ -1,7 +1,20 @@
 FILES
     path: /etc/ssh/sshd_config
     description: SSH server
-    format: sshserver
+    format: directive
+    separator: space
+    comments:
+        #
+    caseSensitive: false
+    flags: true
+    allowEmpty: false
+    allowEquals: true
+    scopes:
+        keyword: Match
+        termination: nextScope
+        editable: false
+    includes:
+        keyword: Include
     entries:
         keyword: Port
         description: TCP port for incoming connections
@@ -452,7 +465,24 @@ FILES
 
     path: /etc/ssh/ssh_config
     description: SSH client
-    format: sshclient
+    format: directive
+    separator: space
+    comments:
+        #
+    caseSensitive: false
+    flags: true
+    allowEmpty: false
+    allowEquals: true
+    firstValueWins: true
+    scopes:
+        keyword: Host
+        termination: nextScope
+        editable: false
+        keyword: Match
+        termination: nextScope
+        editable: false
+    includes:
+        keyword: Include
     entries:
         keyword: Port
         description: Default destination port

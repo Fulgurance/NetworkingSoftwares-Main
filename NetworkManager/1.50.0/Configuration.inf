@@ -2,6 +2,12 @@ FILES
     path: /etc/NetworkManager/NetworkManager.conf
     description: Network management
     format: ini
+    separator: =
+    comments:
+        #
+        ;
+    includes:
+        keyword: include
     creatable: true
     entries:
         keyword: dns

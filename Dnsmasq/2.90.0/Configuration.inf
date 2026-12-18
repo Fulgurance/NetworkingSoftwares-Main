@@ -2,6 +2,10 @@ FILES
     path: /etc/conf.d/dnsmasq
     description: DNS and DHCP service
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: DNSMASQ_OPTS
         description: Additional daemon arguments
@@ -9,7 +13,16 @@ FILES
 
     path: /etc/dnsmasq.conf
     description: DNS and DHCP server
-    format: dnsmasq
+    format: keyvalue
+    separator: =
+    comments:
+        #
+    flags: true
+    allowEmpty: false
+    includes:
+        keyword: conf-file
+        keyword: conf-dir
+        keyword: conf-script
     creatable: true
     entries:
 

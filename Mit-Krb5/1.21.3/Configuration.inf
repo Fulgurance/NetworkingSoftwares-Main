@@ -2,6 +2,10 @@ FILES
     path: /etc/conf.d/mit-krb5kdc
     description: Kerberos key distribution
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: KDC_OPTS
         description: Additional daemon arguments
@@ -10,6 +14,10 @@ FILES
     path: /etc/conf.d/mit-krb5kadmind
     description: Kerberos administration
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: KADMIND_OPTS
         description: Additional daemon arguments
@@ -18,6 +26,10 @@ FILES
     path: /etc/conf.d/mit-krb5kpropd
     description: Kerberos propagation
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: KPROPD_OPTS
         description: Additional daemon arguments
@@ -25,7 +37,20 @@ FILES
 
     path: /etc/krb5.conf
     description: Kerberos client defaults
-    format: kerberos
+    format: ini
+    separator: =
+    comments:
+        #
+        ;
+    blocks:
+        opening: {
+        closing: }
+        nested: true
+        editable: false
+    includes:
+        keyword: include
+        keyword: includedir
+        keyword: module
     creatable: true
     entries:
 
