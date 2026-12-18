@@ -1,0 +1,24 @@
+FILES
+    path: /etc/conf.d/mit-krb5kdc
+    description: Kerberos key distribution
+    format: assignment
+    entries:
+        keyword: KDC_OPTS
+        description: Additional daemon arguments
+        type: string
+
+    path: /etc/conf.d/mit-krb5kadmind
+    description: Kerberos administration
+    format: assignment
+    entries:
+        keyword: KADMIND_OPTS
+        description: Additional daemon arguments
+        type: string
+
+    path: /etc/conf.d/mit-krb5kpropd
+    description: Kerberos propagation
+    format: assignment
+    entries:
+        keyword: KPROPD_OPTS
+        description: Additional daemon arguments
+        type: string

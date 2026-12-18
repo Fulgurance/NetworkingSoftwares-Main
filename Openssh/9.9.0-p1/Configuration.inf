@@ -1,0 +1,110 @@
+FILES
+    path: /etc/ssh/sshd_config
+    description: SSH server
+    format: directive
+    entries:
+        keyword: Port
+        description: TCP port for incoming connections
+        type: port
+        default: 22
+        multiple: true
+
+        keyword: PasswordAuthentication
+        description: Allow password authentication
+        type: boolean
+        default: yes
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PermitRootLogin
+        description: Control root login
+        type: enumeration
+        default: no
+        values:
+            yes
+            prohibit-password
+            forced-commands-only
+            no
+
+        keyword: MaxAuthTries
+        description: Maximum authentication attempts per connection
+        type: integer
+        default: 6
+        minimum: 1
+
+        keyword: LoginGraceTime
+        description: Seconds allowed for authentication
+        type: integer
+        minimum: 0
+
+        keyword: AllowTcpForwarding
+        description: Allow TCP forwarding
+        type: enumeration
+        values:
+            yes
+            no
+            local
+            remote
+            all
+
+        keyword: X11Forwarding
+        description: Allow X11 forwarding
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PrintMotd
+        description: Display the message of the day
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ClientAliveInterval
+        description: Seconds between client checks
+        type: integer
+        minimum: 0
+
+        keyword: ClientAliveCountMax
+        description: Maximum unanswered client checks
+        type: integer
+        minimum: 0
+
+    path: /etc/ssh/ssh_config
+    description: SSH client
+    format: directive
+    entries:
+        keyword: Port
+        description: Default destination port
+        type: port
+        default: 22
+
+        keyword: ForwardAgent
+        description: Forward the authentication agent
+        type: boolean
+        default: no
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ForwardX11
+        description: Forward X11 connections
+        type: boolean
+        default: no
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: ServerAliveInterval
+        description: Seconds between server checks
+        type: integer
+        minimum: 0
+
+        keyword: ConnectTimeout
+        description: Connection timeout in seconds
+        type: integer
+        minimum: 1
+
+        keyword: Compression
+        description: Compress data in transit
+        type: boolean
+        default: no
+        enabledValue: yes
+        disabledValue: no

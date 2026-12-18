@@ -1,0 +1,40 @@
+FILES
+    path: /etc/bluetooth/main.conf
+    description: Bluetooth controller
+    format: ini
+    entries:
+        keyword: Name
+        section: General
+        description: Bluetooth adapter name
+        type: string
+
+        keyword: ControllerMode
+        section: General
+        description: Bluetooth transport mode
+        type: enumeration
+        values:
+            dual
+            bredr
+            le
+
+        keyword: DiscoverableTimeout
+        section: General
+        description: Discoverability timeout in seconds
+        type: integer
+        minimum: 0
+
+        keyword: PairableTimeout
+        section: General
+        description: Pairing timeout in seconds
+        type: integer
+        minimum: 0
+
+        keyword: AlwaysPairable
+        section: General
+        description: Allow pairing without an agent
+        type: boolean
+
+        keyword: AutoEnable
+        section: Policy
+        description: Automatically enable controllers
+        type: boolean

@@ -1,0 +1,8 @@
+FILES
+    path: /etc/conf.d/dnsmasq
+    description: DNS and DHCP service
+    format: assignment
+    entries:
+        keyword: DNSMASQ_OPTS
+        description: Additional daemon arguments
+        type: string

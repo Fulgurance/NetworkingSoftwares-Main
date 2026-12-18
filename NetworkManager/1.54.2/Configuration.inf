@@ -1,0 +1,34 @@
+FILES
+    path: /etc/NetworkManager/NetworkManager.conf
+    description: Network management
+    format: ini
+    creatable: true
+    entries:
+        keyword: dns
+        section: main
+        description: DNS resolver integration
+        type: enumeration
+        values:
+            default
+            dnsmasq
+            systemd-resolved
+            none
+
+        keyword: level
+        section: logging
+        description: Logging detail level
+        type: enumeration
+        default: INFO
+        values:
+            OFF
+            ERR
+            WARN
+            INFO
+            DEBUG
+            TRACE
+
+        keyword: interval
+        section: connectivity
+        description: Seconds between connectivity checks
+        type: integer
+        minimum: 0

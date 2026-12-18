@@ -1,0 +1,24 @@
+FILES
+    path: /etc/wget2rc
+    description: Download preferences
+    format: keyvalue
+    creatable: true
+    entries:
+        keyword: tries
+        description: Maximum download attempts, with zero for unlimited
+        type: integer
+        minimum: 0
+
+        keyword: recursive
+        description: Follow links recursively
+        type: enumeration
+        values:
+            on
+            off
+
+        keyword: timestamping
+        description: Only download newer files
+        type: enumeration
+        values:
+            on
+            off
