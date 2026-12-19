@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://thekelleys.org.uk/dnsmasq/doc.html
 DEPENDENCIES
-        @SystemUsers-Main:Dnsmasq>=0.1.0
+    @SystemUsers-Main:Dnsmasq>=0.1.0
 OPTIONS
     name: Openrc
     description: Enable openrc support

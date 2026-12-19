@@ -11,10 +11,10 @@ DESCRIPTION
 WEBSITE
     https://gitlab.freedesktop.org/NetworkManager/NetworkManager
 DEPENDENCIES
-        @BaseLibraries-Main:Jansson>=2.14.0
-        @NetworkingLibraries-Main:Libndp>=1.8.0
-        @Utilities-Main:Dbus>=1.14.8
-        @SystemGroups-Main:Netdev>=0.1.0
+    @BaseLibraries-Main:Jansson>=2.14.0
+    @NetworkingLibraries-Main:Libndp>=1.8.0
+    @Utilities-Main:Dbus>=1.14.8
+    @SystemGroups-Main:Netdev>=0.1.0
 OPTIONS
     name: Openrc
     description: Enable openrc support

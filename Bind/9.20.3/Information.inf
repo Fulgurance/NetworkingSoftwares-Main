@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://www.isc.org
 DEPENDENCIES
-        @BaseLibraries-Main:Libuv>=1.46.0
+    @BaseLibraries-Main:Libuv>=1.46.0
 OPTIONS
     name: Json-C
     description: Enable json-c support

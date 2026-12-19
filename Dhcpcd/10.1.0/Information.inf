@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/NetworkConfiguration/dhcpcd/
 DEPENDENCIES
-        @SystemUsers-Main:Dhcpcd>=0.1.0
+    @SystemUsers-Main:Dhcpcd>=0.1.0
 OPTIONS
     name: Openrc
     description: Enable openrc support

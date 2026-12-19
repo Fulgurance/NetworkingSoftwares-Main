@@ -11,21 +11,21 @@ DESCRIPTION
 WEBSITE
     https://www.thunderbird.net/en-GB/
 DEPENDENCIES
-        @ProgrammingTools-Main:Cbindgen>=0.24.3
-        @BaseLibraries-Main:Dbus-Glib>=0.112.0
-        @GraphicsLibraries-Main:Gtk>=3.24.38
-        @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
-        @ProgrammingTools-Main:Nodejs>=18.17.1
-        @MultimediaSoftwares-Main:Pulseaudio>=16.1.0
-        @ProgrammingLanguages-Main:Python>=3.11.4(Sqlite)
-        @GraphicsLibraries-Main:Startup-Notification>=0.12.0
-        @Archivers-Main:Zip>=3.0.0
-        @Archivers-Main:Unzip>=6.0.0
-        @NetworkingLibraries-Main:Libevent>=2.1.12
-        @MultimediaLibraries-Main:Libvpx>=1.13.0
-        @ProgrammingTools-Main:Nasm>=2.16.1
-        @BaseLibraries-Main:Nspr>=4.35.0
-        @SecurityLibraries-Main:Nss>=3.92.0
+    @ProgrammingTools-Main:Cbindgen>=0.24.3
+    @BaseLibraries-Main:Dbus-Glib>=0.112.0
+    @GraphicsLibraries-Main:Gtk>=3.24.38
+    @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
+    @ProgrammingTools-Main:Nodejs>=18.17.1
+    @MultimediaSoftwares-Main:Pulseaudio>=16.1.0
+    @ProgrammingLanguages-Main:Python>=3.11.4(Sqlite)
+    @GraphicsLibraries-Main:Startup-Notification>=0.12.0
+    @Archivers-Main:Zip>=3.0.0
+    @Archivers-Main:Unzip>=6.0.0
+    @NetworkingLibraries-Main:Libevent>=2.1.12
+    @MultimediaLibraries-Main:Libvpx>=1.13.0
+    @ProgrammingTools-Main:Nasm>=2.16.1
+    @BaseLibraries-Main:Nspr>=4.35.0
+    @SecurityLibraries-Main:Nss>=3.92.0
 OPTIONS
     name: Elf-Hack
     description: Enable elf-hack build option support to improve startup process (can cause failed installs)

@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://web.mit.edu/kerberos/dist/
 DEPENDENCIES
-        @FileSystems-Main:E2fsprogs>=1.47.0
+    @FileSystems-Main:E2fsprogs>=1.47.0
 OPTIONS
     name: Openrc
     description: Enable openrc support

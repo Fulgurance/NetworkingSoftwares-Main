@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://slack.com/
 DEPENDENCIES
-        @Utilities-Main:Cups>=2.4.6
+    @Utilities-Main:Cups>=2.4.6

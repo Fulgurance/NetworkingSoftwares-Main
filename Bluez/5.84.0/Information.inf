@@ -11,9 +11,9 @@ DESCRIPTION
 WEBSITE
     https://www.bluez.org/
 DEPENDENCIES
-        @Utilities-Main:Dbus>=1.14.8
-        @BaseLibraries-Main:Glib>=2.76.4
-        @BaseLibraries-Main:Libical>=3.0.16
+    @Utilities-Main:Dbus>=1.14.8
+    @BaseLibraries-Main:Glib>=2.76.4
+    @BaseLibraries-Main:Libical>=3.0.16
 KERNELDEPENDENCIES
     CONFIG_EXPERT
     CONFIG_TIMERFD

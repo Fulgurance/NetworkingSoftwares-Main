@@ -11,5 +11,5 @@ DESCRIPTION
 WEBSITE
     https://www.gnu.org/software/inetutils/
 DEPENDENCIES
-        @SecurityLibraries-Main:Libxcrypt>=4.4.36
-        @BaseLibraries-Main:Readline>=8.2.0
+    @SecurityLibraries-Main:Libxcrypt>=4.4.36
+    @BaseLibraries-Main:Readline>=8.2.0

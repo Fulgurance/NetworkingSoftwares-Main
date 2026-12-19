@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://w1.fi
 DEPENDENCIES
-        @NetworkingLibraries-Main:Libnl>=3.7.0
+    @NetworkingLibraries-Main:Libnl>=3.7.0
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_WIRELESS

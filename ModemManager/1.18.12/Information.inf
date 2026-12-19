@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://gitlab.freedesktop.org/mobile-broadband/ModemManager
 DEPENDENCIES
-        @BaseLibraries-Main:Libgudev>=238.0.0
+    @BaseLibraries-Main:Libgudev>=238.0.0
 OPTIONS
     name: Elogind
     description: Enable elogind support

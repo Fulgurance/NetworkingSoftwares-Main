@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://hewlettpackard.github.io/wireless-tools
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
+    @SystemBase-Main:SystemBase>=0.2.0
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_WIRELESS

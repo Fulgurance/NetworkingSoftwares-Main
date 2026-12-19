@@ -11,8 +11,8 @@ DESCRIPTION
 WEBSITE
     https://www.kernel.org/pub/linux/utils/net/iproute2/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
-        @Utilities-Main:Flex>=2.6.4
-        @BaseLibraries-Main:Libcap>=2.69.0
-        @BaseLibraries-Main:Libelf>=0.189.0
-        @BaseLibraries-Main:Zlib>=1.2.13
+    @SystemBase-Main:SystemBase>=0.2.0
+    @Utilities-Main:Flex>=2.6.4
+    @BaseLibraries-Main:Libcap>=2.69.0
+    @BaseLibraries-Main:Libelf>=0.189.0
+    @BaseLibraries-Main:Zlib>=1.2.13
