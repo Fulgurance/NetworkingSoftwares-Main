@@ -26,31 +26,21 @@ DEPENDENCIES
         @ProgrammingTools-Main:Nasm>=2.16.1
         @BaseLibraries-Main:Nspr>=4.35.0
         @SecurityLibraries-Main:Nss>=3.92.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Elf-Hack
     description: Enable elf-hack build option support to improve startup process (can cause failed installs)
-    dependencies:
-    kernelDependencies:
 
     name: Pciutils
     description: Enable pciutils support
     dependencies:
         @Utilities-Main:Pciutils>=3.10.0
-    kernelDependencies:
 
     name: Wget
     description: Enable wget support
     dependencies:
         @NetworkingSoftwares-Main:Wget>=1.21.4
-    kernelDependencies:
 
     name: Wireless-Tools
     description: Enable wireless-tools support
     dependencies:
         @NetworkingSoftwares-Main:Wireless-Tools>=29.0.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

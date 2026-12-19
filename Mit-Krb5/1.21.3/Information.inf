@@ -12,44 +12,33 @@ WEBSITE
     https://web.mit.edu/kerberos/dist/
 DEPENDENCIES
         @FileSystems-Main:E2fsprogs>=1.47.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
-    kernelDependencies:
 
     name: Bind
     description: Enable bind support
     dependencies:
         @NetworkingSoftwares-Main:Bind>=9.18.18
-    kernelDependencies:
 
     name: Gnupg
     description: Enable gnupg support
     dependencies:
         @SecuritySoftwares-Main:Gnupg>=2.4.3
-    kernelDependencies:
 
     name: Keyutils
     description: Enable keyutils support
     dependencies:
         @SecuritySoftwares-Main:Keyutils>=1.6.1
-    kernelDependencies:
 
     name: Openldap
     description: Enable openldap support
     dependencies:
         @BaseLibraries-Main:Openldap>=2.6.6
-    kernelDependencies:
 
     name: Yasm
     description: Enable yasm support
     dependencies:
         @ProgrammingTools-Main:Yasm>=1.3.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

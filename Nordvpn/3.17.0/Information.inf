@@ -13,14 +13,8 @@ WEBSITE
 DEPENDENCIES
         @SystemGroups-Main:Nordvpn>=0.1.0
         @NetworkingSoftwares-Main:NetworkManager>=1.44.0(Openvpn)
-KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

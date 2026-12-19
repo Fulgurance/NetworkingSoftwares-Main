@@ -12,14 +12,8 @@ WEBSITE
     https://thekelleys.org.uk/dnsmasq/doc.html
 DEPENDENCIES
         @SystemUsers-Main:Dnsmasq>=0.1.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

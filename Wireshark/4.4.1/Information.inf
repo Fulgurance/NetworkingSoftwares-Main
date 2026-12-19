@@ -27,8 +27,3 @@ OPTIONS
     active: true
     dependencies:
         @NetworkingLibraries-Main:Libpcap>=1.10.4
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

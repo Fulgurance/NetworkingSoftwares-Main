@@ -12,27 +12,19 @@ WEBSITE
     https://www.isc.org
 DEPENDENCIES
         @BaseLibraries-Main:Libuv>=1.46.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Json-C
     description: Enable json-c support
     dependencies:
         @BaseLibraries-Main:Json-C>=0.17.0
-    kernelDependencies:
 
     name: Libcap
     description: Enable libcap support
     dependencies:
         @BaseLibraries-Main:Libcap>=2.69.0(Linux-Pam)
-    kernelDependencies:
 
     name: Nghttp2
     description: Enable nghttp2 support for DNS over HTTPS
     active: true
     dependencies:
         @NetworkingLibraries-Main:Nghttp2>=1.55.1
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

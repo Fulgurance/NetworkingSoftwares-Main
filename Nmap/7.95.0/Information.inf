@@ -19,8 +19,3 @@ DEPENDENCIES
         @BaseLibraries-Main:PyGobject>=3.50.0
         @BaseLibraries-Main:Pyproject-Hooks>=1.2.0
         @BaseLibraries-Main:Packaging>=25.0.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

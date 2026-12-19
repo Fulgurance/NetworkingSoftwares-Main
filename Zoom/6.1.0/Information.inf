@@ -16,8 +16,3 @@ DEPENDENCIES
         @QtLibraries-Main:Qtsvg>=5.0.0 ~ <6.0.0
         @QtLibraries-Main:Qtwayland>=5.0.0 ~ <6.0.0
         @QtLibraries-Main:Qtx11extras>=5.0.0 ~ <6.0.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

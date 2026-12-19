@@ -18,8 +18,3 @@ DEPENDENCIES
         @BaseLibraries-Main:Dbus-Python>=0.0.0
         @BaseLibraries-Main:Python-Gettext>=0.0.0
         @BaseLibraries-Main:PyQt6-Sip>=13.8.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

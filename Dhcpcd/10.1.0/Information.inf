@@ -12,20 +12,13 @@ WEBSITE
     https://github.com/NetworkConfiguration/dhcpcd/
 DEPENDENCIES
         @SystemUsers-Main:Dhcpcd>=0.1.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
-    kernelDependencies:
 
     name: Llvm
     description: Enable llvm support
     dependencies:
         @ProgrammingLanguagess-Main:Llvm>=16.0.5(Clang)
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

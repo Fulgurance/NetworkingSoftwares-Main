@@ -12,46 +12,35 @@ WEBSITE
     https://gitlab.freedesktop.org/mobile-broadband/ModemManager
 DEPENDENCIES
         @BaseLibraries-Main:Libgudev>=238.0.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Elogind
     description: Enable elogind support
     active: true
     dependencies:
         @Utilities-Main:Elogind>=252.9.0
-    kernelDependencies:
 
     name: Gobject-Introspection
     description: Enable gobject-introspection support
     dependencies:
         @BaseLibraries-Main:Gobject-Introspection>=1.76.1
-    kernelDependencies:
 
     name: Libmbim
     description: Enable libmbim support
     dependencies:
         @NetworkingLibraries-Main:Libmbim>=1.26.4
-    kernelDependencies:
 
     name: Libqmi
     description: Enable libqmi support
     dependencies:
         @NetworkingLibraries-Main:Libqmi>=1.30.8
-    kernelDependencies:
 
     name: Polkit
     description: Enable polkit support
     active: true
     dependencies:
         @SecuritySoftwares-Main:Polkit>=123.0.0
-    kernelDependencies:
 
     name: Vala
     description: Enable vala support
     dependencies:
         @ProgrammingLanguages-Main:Vala>=0.56.11
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
