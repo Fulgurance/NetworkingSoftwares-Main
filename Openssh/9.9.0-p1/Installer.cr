@@ -1,22 +1,48 @@
 class Target < ISM::Software
 
+    module Default
+        LinuxPam = "Linux-Pam"
+        LinuxPamEnabled = "--with-pam"
+        LinuxPamDisabled = "--without-pam"
+        Feature = "Xauth"
+        Enabled = "--with-xauth=/usr/bin/xauth"
+        Disabled = "--without-xauth"
+    end
+
     def configure
         super
 
+        linuxPamMode = Default::LinuxPamDisabled
+
+        if option(Default::LinuxPam)
+            linuxPamMode = Default::LinuxPamEnabled
+        end
+
+        platformOptions = Default::Disabled
+
+        if option(Default::Feature)
+            platformOptions = Default::Enabled
+        end
+
         configureSource(arguments:  "--prefix=/usr                                          \
+                                    #{platformOptions}                                      \
                                     --sysconfdir=/etc/ssh                                   \
                                     --with-privsep-path=/var/lib/sshd                       \
                                     --with-default-path=/usr/bin                            \
                                     --with-superuser-path=/usr/sbin:/usr/bin                \
-                                    #{option("Linux-Pam") ? "--with-pam" : "--without-pam"} \
+                                    #{linuxPamMode}                                         \
                                     --with-pid-dir=/run",
                         path:       buildDirectoryPath)
+    rescue ismFailure
+        ISM::Error.propagate(ismFailure)
     end
 
     def build
         super
 
         makeSource(path: buildDirectoryPath)
+    rescue ismFailure
+        ISM::Error.propagate(ismFailure)
     end
 
     def prepareInstallation
@@ -71,12 +97,16 @@ class Target < ISM::Software
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Sshd-Init.d",
                                                 name:   "sshd")
         end
+    rescue ismFailure
+        ISM::Error.propagate(ismFailure)
     end
 
     def install
         super
 
         runSshKeygenCommand("-A")
+    rescue ismFailure
+        ISM::Error.propagate(ismFailure)
     end
 
     def deploy
@@ -88,6 +118,8 @@ class Target < ISM::Software
                 runRcUpdateCommand("add sshd default")
             end
         end
+    rescue ismFailure
+        ISM::Error.propagate(ismFailure)
     end
 
 end

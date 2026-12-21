@@ -22,10 +22,10 @@ OPTIONS
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 
-    name: Xorg-Applications
-    description: Enable xorg-applications support
+    name: Xauth
+    description: Use xauth for X11 forwarding
     dependencies:
-        @XorgBase-Main:Xorg-Applications>=0.0.0
+        @XorgBase-Main:Xauth>=1.1.2
 
     name: Krb5
     description: Enable krb5 support
