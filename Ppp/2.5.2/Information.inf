@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Ppp
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    PPP daemon and associated utilities
+    Establishes point-to-point network links and negotiates connection parameters.
 WEBSITE
     https://github.com/ppp-project/ppp
 DEPENDENCIES

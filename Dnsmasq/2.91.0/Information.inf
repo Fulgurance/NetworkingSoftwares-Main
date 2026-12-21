@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Dnsmasq
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Provides network infrastructure for small networks: DNS, DHCP, router advertisement and network boot
+    Serves local DNS and DHCP requests and caches name lookups for small networks.
 WEBSITE
     https://thekelleys.org.uk/dnsmasq/doc.html
 DEPENDENCIES

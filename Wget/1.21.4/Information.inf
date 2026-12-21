@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Wget
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Free software package for retrieving files using HTTP, HTTPS, FTP and FTPS
+    Downloads files over HTTP, HTTPS and FTP with support for interrupted transfers.
 WEBSITE
     https://www.gnu.org/software/wget/
 DEPENDENCIES

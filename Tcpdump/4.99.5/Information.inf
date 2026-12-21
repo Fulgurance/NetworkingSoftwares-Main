@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Tcpdump
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    The TCPdump network dissector
+    Captures network traffic and displays packet details matched by a selected filter.
 WEBSITE
     https://github.com/the-tcpdump-group/tcpdump
 DEPENDENCIES

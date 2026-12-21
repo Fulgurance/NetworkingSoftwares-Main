@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Zapzap
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    WhatsApp desktop application written in Pyqt6 + PyQt6-WebEngine.
+    Connects to WhatsApp through a desktop client with system notification integration.
 WEBSITE
     https://github.com/rafatosta/zapzap
 DEPENDENCIES

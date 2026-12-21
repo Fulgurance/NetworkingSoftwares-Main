@@ -21,8 +21,6 @@ class Target < ISM::Software
         ac_add_options --disable-tests
         ac_add_options --enable-optimize=-O2
         ac_add_options --enable-linker=gold
-        ac_add_options --enable-strip
-        ac_add_options --enable-install-strip
         ac_add_options --enable-official-branding
         ac_add_options --enable-system-ffi
         ac_add_options --enable-system-pixman

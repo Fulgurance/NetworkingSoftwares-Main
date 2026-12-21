@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Bluez
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Provides support for the core Bluetooth layers and protocols
+    Manages Bluetooth adapters, device pairing and wireless services on Linux systems.
 WEBSITE
     https://www.bluez.org/
 DEPENDENCIES

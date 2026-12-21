@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Nordvpn
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    The most advanced VPN
+    Connects Linux devices to NordVPN servers and manages tunnel connection settings.
 WEBSITE
     https://nordvpn.com/
 DEPENDENCIES

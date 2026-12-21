@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Iw
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Tool to use nl80211
+    Queries and configures Linux wireless interfaces using the nl80211 kernel interface.
 WEBSITE
     https://git.kernel.org/pub/scm/linux/kernel/git/jberg/iw.git
 DEPENDENCIES

@@ -1,5 +1,3 @@
-PORT
-    NetworkingSoftwares-Main
 NAME
     Thunderbird
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Email, calendar, and contacts app that maximises your freedoms
+    Manages email accounts, calendars, contacts and message folders in a desktop client.
 WEBSITE
     https://www.thunderbird.net/en-GB/
 DEPENDENCIES
