@@ -3,15 +3,15 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource( arguments:  "NETNS_RUN_DIR=/run/netns",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "NETNS_RUN_DIR=/run/netns",
+                    path:       buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "SBINDIR=/usr/sbin DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "SBINDIR=/usr/sbin DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

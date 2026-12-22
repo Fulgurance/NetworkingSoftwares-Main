@@ -14,17 +14,17 @@ class Target < ISM::Software
 
         linuxPamMode = Default::LinuxPamDisabled
 
-        if option(Default::LinuxPam)
+        if option(name: Default::LinuxPam)
             linuxPamMode = Default::LinuxPamEnabled
         end
 
         platformOptions = Default::Disabled
 
-        if option(Default::Feature)
+        if option(name: Default::Feature)
             platformOptions = Default::Enabled
         end
 
-        configureSource(arguments:  "--prefix=/usr                                          \
+        runConfigureCommand(arguments:  "--prefix=/usr                                          \
                                     #{platformOptions}                                      \
                                     --sysconfdir=/etc/ssh                                   \
                                     --with-privsep-path=/var/lib/sshd                       \
@@ -32,7 +32,7 @@ class Target < ISM::Software
                                     --with-superuser-path=/usr/sbin:/usr/bin                \
                                     #{linuxPamMode}                                         \
                                     --with-pid-dir=/run",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     rescue ismFailure
         ISM::Error.propagate(ismFailure)
     end
@@ -40,7 +40,7 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     rescue ismFailure
         ISM::Error.propagate(ismFailure)
     end
@@ -48,18 +48,18 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/ssh")
+        createDirectory(path: "#{stagedPath}/etc/ssh")
 
         sshdConfigData = <<-CODE
         PermitRootLogin no
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}/etc/ssh/sshd_config",sshdConfigData)
+        writeFile(path: "#{stagedPath}/etc/ssh/sshd_config",data: sshdConfigData)
 
-        if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/pam.d")
+        if option(name: "Linux-Pam")
+            createDirectory(path: "#{stagedPath}/etc/pam.d")
 
             pamLoginData = <<-CODE
             auth      optional    pam_faildelay.so  delay=3000000
@@ -72,29 +72,29 @@ class Target < ISM::Software
             session   include     system-session
             password  include     system-password
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}/etc/pam.d/sshd",pamLoginData)
+            writeFile(path: "#{stagedPath}/etc/pam.d/sshd",data: pamLoginData)
 
-            if File.exists?("#{rootPath}etc/pam.d/sshd")
-                copyFile(   "/etc/pam.d/sshd",
-                            "#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sshd")
+            if pathExists?(path: "/etc/pam.d/sshd", type: :target)
+                copyFile(   path: "/etc/pam.d/sshd",
+                            targetPath: "#{stagedPath}etc/pam.d/sshd")
             else
-                generateEmptyFile("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sshd")
+                createFile(path: "#{stagedPath}etc/pam.d/sshd")
             end
 
             sshdData = <<-CODE
             session  required    pam_loginuid.so
             session  optional    pam_elogind.so
             CODE
-            fileUpdateContent("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sshd",sshdData)
+            addMissingFileContent(path: "#{stagedPath}etc/pam.d/sshd",data: sshdData)
 
             sshdConfigData = <<-CODE
             UsePAM yes
             CODE
-            fileUpdateContent("#{builtSoftwareDirectoryPath}#{rootPath}etc/ssh/sshd_config",sshdConfigData)
+            addMissingFileContent(path: "#{stagedPath}etc/ssh/sshd_config",data: sshdConfigData)
         end
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Sshd-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Sshd-Init.d",
                                                 name:   "sshd")
         end
     rescue ismFailure
@@ -104,7 +104,7 @@ class Target < ISM::Software
     def install
         super
 
-        runSshKeygenCommand("-A")
+        runSshKeygenCommand(arguments: "-A")
     rescue ismFailure
         ISM::Error.propagate(ismFailure)
     end
@@ -114,8 +114,8 @@ class Target < ISM::Software
 
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add sshd default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add sshd default")
             end
         end
     rescue ismFailure

@@ -4,14 +4,14 @@ class Target < ISM::Software
         super
 
         mozconfigData = <<-CODE
-        ac_add_options #{option("Wireless-Tools") ? "--enable-necko-wifi" : "--disable-necko-wifi"}
+        ac_add_options #{option(name: "Wireless-Tools") ? "--enable-necko-wifi" : "--disable-necko-wifi"}
         ac_add_options --enable-pulseaudio
         ac_add_options --disable-alsa
         ac_add_options --with-system-libevent
         ac_add_options --with-system-libvpx
         ac_add_options --with-system-nspr
         ac_add_options --with-system-nss
-        ac_add_options #{option("Elf-Hack") ? "--enable-elf-hack" : "--disable-elf-hack"}
+        ac_add_options #{option(name: "Elf-Hack") ? "--enable-elf-hack" : "--disable-elf-hack"}
         ac_add_options --prefix=/usr
         ac_add_options --enable-application=comm/mail
         ac_add_options --disable-crashreporter
@@ -29,35 +29,35 @@ class Target < ISM::Software
         ac_add_options --with-system-zlib
         ac_add_options --without-wasm-sandboxed-libraries
         CODE
-        fileWriteData("#{buildDirectoryPath}/mozconfig",mozconfigData)
+        writeFile(path: "#{buildPath}/mozconfig",data: mozconfigData)
     end
     
     def configure
         super
 
         runPythonCommand(   arguments:      "./mach configure",
-                            path:           buildDirectoryPath,
-                            environment:    {   "CC" => "${LLVM_DIR}/bin/clang",
-                                                "CXX" => "${LLVM_DIR}/bin/clang++",
-                                                "CLANG_PATH" => "${LLVM_DIR}/bin/clang",
-                                                "LIBCLANG_PATH" => "${LLVM_DIR}/lib"})
+                            path:           buildPath,
+                            environment:    {   "CC" => "#{get(variable: "LLVM_DIR")}/bin/clang",
+                                                "CXX" => "#{get(variable: "LLVM_DIR")}/bin/clang++",
+                                                "CLANG_PATH" => "#{get(variable: "LLVM_DIR")}/bin/clang",
+                                                "LIBCLANG_PATH" => "#{get(variable: "LLVM_DIR")}/lib"})
     end
 
     def build
         super
 
         runPythonCommand(   arguments:      "./mach build",
-                            path:           buildDirectoryPath)
+                            path:           buildPath)
     end
     
     def prepareInstallation
         super
 
         runPythonCommand(   arguments:      "./mach install",
-                            path:           buildDirectoryPath,
-                            environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                            path:           buildPath,
+                            environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/applications")
+        createDirectory(path: "#{stagedPath}usr/share/applications")
 
         thunderbirdData = <<-CODE
         [Desktop Entry]
@@ -72,12 +72,12 @@ class Target < ISM::Software
         MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;x-scheme-handler/mailto;
         StartupNotify=true
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/applications/thunderbird.desktop",thunderbirdData)
+        writeFile(path: "#{stagedPath}usr/share/applications/thunderbird.desktop",data: thunderbirdData)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/pixmaps")
+        createDirectory(path: "#{stagedPath}usr/share/pixmaps")
 
-        makeLink(   target: "/usr/lib/thunderbird/chrome/icons/default/default256.png",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/pixmaps/thunderbird.png",
+        createSymlink(   target: "/usr/lib/thunderbird/chrome/icons/default/default256.png",
+                    path:   "#{stagedPath}/usr/share/pixmaps/thunderbird.png",
                     type:   :symbolicLinkByOverwrite)
     end
 

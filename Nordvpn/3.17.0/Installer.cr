@@ -3,17 +3,17 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        moveFile(   path:       "#{buildDirectoryPath}/etc",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/etc")
+        moveFile(   path:       "#{buildPath}/etc",
+                    newPath:    "#{stagedPath}/etc")
 
-        moveFile(   path:       "#{buildDirectoryPath}/usr",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr")
+        moveFile(   path:       "#{buildPath}/usr",
+                    newPath:    "#{stagedPath}/usr")
 
-        moveFile(   path:       "#{buildDirectoryPath}/var",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/var")
+        moveFile(   path:       "#{buildPath}/var",
+                    newPath:    "#{stagedPath}/var")
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Nordvpn-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Nordvpn-Init.d",
                                                 name:   "nordvpn")
         end
     end
@@ -21,13 +21,13 @@ class Target < ISM::Software
     def showInformations
         super
 
-        showInfo("After the installation, if you wish a user able to use Nordvpn, add it in the nordvpn system group")
+        showInfo(message: "After the installation, if you wish a user able to use Nordvpn, add it in the nordvpn system group")
     end
 
     def deploy
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add nordvpn default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add nordvpn default")
             end
         end
     end

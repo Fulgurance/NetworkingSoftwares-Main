@@ -3,26 +3,26 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr          \
+        runConfigureCommand(arguments:  "--prefix=/usr          \
                                     --sysconfdir=/etc       \
                                     --localstatedir=/var    \
                                     --mandir=/usr/share/man \
                                     --disable-static        \
-                                    #{option("Nghttp2") ? "" : "--disable-doh"}",
-                        path:       buildDirectoryPath)
+                                    #{option(name: "Nghttp2") ? "" : "--disable-doh"}",
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

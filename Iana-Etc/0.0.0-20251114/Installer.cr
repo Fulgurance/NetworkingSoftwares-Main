@@ -3,13 +3,13 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/etc")
+        createDirectory(path: "#{stagedPath}/etc")
 
-        moveFile(   "#{mainWorkDirectoryPath}/services",
-                    "#{builtSoftwareDirectoryPath}/#{rootPath}/etc/services")
+        moveFile(   path: "#{sourcePath}/services",
+                    newPath: "#{stagedPath}/etc/services")
 
-        moveFile(   "#{mainWorkDirectoryPath}/protocols",
-                    "#{builtSoftwareDirectoryPath}/#{rootPath}/etc/protocols")
+        moveFile(   path: "#{sourcePath}/protocols",
+                    newPath: "#{stagedPath}/etc/protocols")
 
     end
 

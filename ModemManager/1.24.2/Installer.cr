@@ -18,21 +18,21 @@ class Target < ISM::Software
                                     -Dmbim=false                            \
                                     -Dqmi=false                             \
                                     -Dsystemdsystemunitdir=no",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
     end
 
 end

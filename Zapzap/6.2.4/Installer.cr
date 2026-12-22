@@ -4,19 +4,19 @@ class Target < ISM::Software
         super
 
         runPythonCommand(   arguments: "setup.py build",
-                            path: buildDirectoryPath)
+                            path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        runPythonCommand(   arguments: "setup.py install --root #{builtSoftwareDirectoryPath}#{rootPath} --install-scripts /usr/bin --single-version-externally-managed",
-                            path: buildDirectoryPath)
+        runPythonCommand(   arguments: "setup.py install --root #{stagedPath} --install-scripts /usr/bin --single-version-externally-managed",
+                            path: buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr")
+        createDirectory(path: "#{stagedPath}/usr")
 
-        moveFile(   path:       "#{buildDirectoryPath}/share",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/share")
+        moveFile(   path:       "#{buildPath}/share",
+                    newPath:    "#{stagedPath}/usr/share")
 
     end
 

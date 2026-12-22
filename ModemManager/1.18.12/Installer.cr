@@ -3,30 +3,30 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                                          \
+        runConfigureCommand(arguments:  "--prefix=/usr                                          \
                                     --sysconfdir=/etc                                       \
                                     --localstatedir=/var                                    \
                                     --disable-static                                        \
                                     --disable-maintainer-mode                               \
                                     --with-systemd-journal=no                               \
                                     --with-systemd-suspend-resume                           \
-                                    --enable-introspection=#{option("Gobject-Introspection") ? "yes" : "no"}    \
-                                    #{option("Libmbim") ? "--with-mbim" : "--without-mbim"} \
-                                    #{option("Libqmi") ? "--with-qmi" : "--without-qmi"}",
-                        path:       buildDirectoryPath)
+                                    --enable-introspection=#{option(name: "Gobject-Introspection") ? "yes" : "no"}    \
+                                    #{option(name: "Libmbim") ? "--with-mbim" : "--without-mbim"} \
+                                    #{option(name: "Libqmi") ? "--with-qmi" : "--without-qmi"}",
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

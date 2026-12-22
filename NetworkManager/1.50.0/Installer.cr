@@ -14,44 +14,44 @@ class Target < ISM::Software
                                     --prefix=/usr                                                           \
                                     --buildtype=release                                                     \
                                     -Dtests=no                                                              \
-                                    -Dintrospection=#{option("Gobject-Introspection") ? "true" : "false"}   \
+                                    -Dintrospection=#{option(name: "Gobject-Introspection") ? "true" : "false"}   \
                                     -Dlibaudit=no                                                           \
-                                    -Dlibpsl=#{option("Libpsl") ? "true" : "false"}                         \
-                                    -Dnmtui=#{option("Newt") ? "true" : "false"}                            \
+                                    -Dlibpsl=#{option(name: "Libpsl") ? "true" : "false"}                         \
+                                    -Dnmtui=#{option(name: "Newt") ? "true" : "false"}                            \
                                     -Dovs=false                                                             \
-                                    -Dppp=#{option("Ppp") ? "true" : "false"}                               \
+                                    -Dppp=#{option(name: "Ppp") ? "true" : "false"}                               \
                                     -Dselinux=false                                                         \
                                     -Dsession_tracking=elogind                                              \
-                                    -Dmodem_manager=#{option("ModemManager") ? "true" : "false"}            \
+                                    -Dmodem_manager=#{option(name: "ModemManager") ? "true" : "false"}            \
                                     -Dsystemdsystemunitdir=no                                               \
                                     -Dsystemd_journal=false                                                 \
                                     -Dqt=false                                                              \
                                     -Ddnsmasq=/usr/sbin/dnsmasq                                             \
-                                    -Dpolkit=#{option("Polkit") ? "true" : "false"}",
-                        path:       mainWorkDirectoryPath,
-                        environment:    {"CXXFLAGS" => "${CXXFLAGS} -O2 -fPIC"})
+                                    -Dpolkit=#{option(name: "Polkit") ? "true" : "false"}",
+                        path:       sourcePath,
+                        environment:    {"CXXFLAGS" => "#{extraCxxFlags} -O2 -fPIC"})
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/NetworkManager/dispatcher.d/")
+        createDirectory(path: "#{stagedPath}etc/NetworkManager/dispatcher.d/")
 
-        moveFile(   "#{mainWorkDirectoryPath}/10-openrc-status",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}etc/NetworkManager/dispatcher.d/10-openrc-status")
+        moveFile(   path: "#{sourcePath}/10-openrc-status",
+                    newPath: "#{stagedPath}etc/NetworkManager/dispatcher.d/10-openrc-status")
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/NetworkManager-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/NetworkManager-Init.d",
                                                 name:   "networkmanager")
         end
     end
@@ -61,8 +61,8 @@ class Target < ISM::Software
 
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add networkmanager default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add networkmanager default")
             end
         end
     end

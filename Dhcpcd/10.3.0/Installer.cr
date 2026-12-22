@@ -3,31 +3,31 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                  \
+        runConfigureCommand(arguments:  "--prefix=/usr                  \
                                     --sysconfdir=/etc               \
                                     --libexecdir=/usr/lib/dhcpcd    \
                                     --dbdir=/var/lib/dhcpcd         \
                                     --runstatedir=/run              \
                                     --privsepuser=dhcpcd",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}var/lib/dhcpcd")
+        createDirectory(path: "#{stagedPath}var/lib/dhcpcd")
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Dhcpcd-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Dhcpcd-Init.d",
                                                 name:   "dhcpcd")
         end
     end
@@ -37,8 +37,8 @@ class Target < ISM::Software
 
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add dhcpcd default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add dhcpcd default")
             end
         end
     end

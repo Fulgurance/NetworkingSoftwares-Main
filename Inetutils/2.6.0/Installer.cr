@@ -2,7 +2,7 @@ class Target < ISM::Software
 
     def configure
         super
-        configureSource(arguments:  "--prefix=/usr          \
+        runConfigureCommand(arguments:  "--prefix=/usr          \
                                     --bindir=/usr/bin       \
                                     --localstatedir=/var    \
                                     --disable-logger        \
@@ -12,25 +12,25 @@ class Target < ISM::Software
                                     --disable-rlogin        \
                                     --disable-rsh           \
                                     --disable-server",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr/sbin")
+        createDirectory(path: "#{stagedPath}/usr/sbin")
 
-        moveFile(   "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/bin/ifconfig",
-                    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/sbin/ifconfig")
+        moveFile(   path: "#{stagedPath}/usr/bin/ifconfig",
+                    newPath: "#{stagedPath}/usr/sbin/ifconfig")
     end
 
 end

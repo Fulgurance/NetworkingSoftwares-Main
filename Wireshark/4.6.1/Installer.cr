@@ -13,28 +13,28 @@ class Target < ISM::Software
                                     -DCMAKE_INSTALL_DOCDIR=/usr/share/doc/#{versionName}    \
                                     -G Ninja                                                \
                                     ..",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
     
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
     end
 
 
     def showInformations
         super
 
-        showInfo("After the installation, if you wish a user able to use wireshark, add it in the wireshark system group")
+        showInfo(message: "After the installation, if you wish a user able to use wireshark, add it in the wireshark system group")
     end
 
 end

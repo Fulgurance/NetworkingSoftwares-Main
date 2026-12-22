@@ -3,25 +3,25 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource( arguments: "PREFIX=/usr",
-                    path: buildDirectoryPath)
+        runMakeCommand( arguments: "PREFIX=/usr",
+                    path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "PREFIX=/usr DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "PREFIX=/usr DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
+        createDirectory(path: "#{stagedPath}etc/conf.d")
 
         dnsmasqData = <<-CODE
         DNSMASQ_OPTS="--user=dnsmasq --group=dnsmasq"
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/dnsmasq",dnsmasqData)
+        writeFile(path: "#{stagedPath}etc/conf.d/dnsmasq",data: dnsmasqData)
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Dnsmasq-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Dnsmasq-Init.d",
                                                 name:   "dnsmasq")
         end
     end
@@ -29,13 +29,13 @@ class Target < ISM::Software
     def showInformations
         super
 
-        showInfo("After the installation, if you wish a user able to use Dnsmasq, add it in the dnsmasq system group")
+        showInfo(message: "After the installation, if you wish a user able to use Dnsmasq, add it in the dnsmasq system group")
     end
 
     def deploy
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add dnsmasq default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add dnsmasq default")
             end
         end
     end

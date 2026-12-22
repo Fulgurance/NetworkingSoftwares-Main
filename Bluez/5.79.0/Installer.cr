@@ -4,46 +4,46 @@ class Target < ISM::Software
         super
 
         runAutoreconfCommand(   arguments: "-fiv",
-                                path: buildDirectoryPath)
+                                path: buildPath)
     end
 
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr          \
+        runConfigureCommand(arguments:  "--prefix=/usr          \
                                     --sysconfdir=/etc       \
                                     --localstatedir=/var    \
                                     --enable-library        \
                                     --disable-manpages      \
                                     --disable-systemd",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/bluetooth")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin")
+        createDirectory(path: "#{stagedPath}/etc/bluetooth")
+        createDirectory(path: "#{stagedPath}/usr/sbin")
 
-        copyFile(   "#{buildDirectoryPath}/src/main.conf",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}/etc/bluetooth/main.conf")
+        copyFile(   path: "#{buildPath}/src/main.conf",
+                    targetPath: "#{stagedPath}/etc/bluetooth/main.conf")
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Bluetooth-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Bluetooth-Init.d",
                                                 name:   "bluetooth")
         end
 
-        makeLink(   target: "../libexec/bluetooth/bluetoothd",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/bluetoothd",
+        createSymlink(   target: "../libexec/bluetooth/bluetoothd",
+                    path:   "#{stagedPath}/usr/sbin/bluetoothd",
                     type:   :symbolicLinkByOverwrite)
     end
 
@@ -52,8 +52,8 @@ class Target < ISM::Software
 
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add bluetooth default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add bluetooth default")
             end
         end
     end

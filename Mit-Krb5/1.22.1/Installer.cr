@@ -10,7 +10,7 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr              \
+        runConfigureCommand(arguments:  "--prefix=/usr              \
                                     --sysconfdir=/etc           \
                                     --localstatedir=/var/lib    \
                                     --runstatedir=/run          \
@@ -18,47 +18,47 @@ class Target < ISM::Software
                                     --with-system-ss            \
                                     --with-system-verto=no      \
                                     --enable-dns-for-realm",
-                        path:       buildDirectoryPath,
+                        path:       buildPath,
                         configureDirectory: @buildDirectoryNames["MainBuild"])
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
+        createDirectory(path: "#{stagedPath}etc/conf.d")
 
         mitKrb5kadmindData = <<-CODE
         KADMIND_OPTS=""
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/mit-krb5kadmind",mitKrb5kadmindData)
+        writeFile(path: "#{stagedPath}etc/conf.d/mit-krb5kadmind",data: mitKrb5kadmindData)
 
         mitKrb5kdcData = <<-CODE
         KDC_OPTS=""
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/mit-krb5kdc",mitKrb5kdcData)
+        writeFile(path: "#{stagedPath}etc/conf.d/mit-krb5kdc",data: mitKrb5kdcData)
 
         mitKrb5kpropdData = <<-CODE
         KPROPD_OPTS=""
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/mit-krb5kpropd",mitKrb5kpropdData)
+        writeFile(path: "#{stagedPath}etc/conf.d/mit-krb5kpropd",data: mitKrb5kpropdData)
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:  "#{workDirectoryPath}/Mit-Krb5kadmind-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:  "#{workPath}/Mit-Krb5kadmind-Init.d",
                                                 name:   "mit-krb5kadmind")
 
-            prepareOpenrcServiceInstallation(   path:  "#{workDirectoryPath}/Mit-Krb5kdc-Init.d",
+            prepareOpenrcServiceInstallation(   path:  "#{workPath}/Mit-Krb5kdc-Init.d",
                                                 name:   "mit-krb5kdc")
 
-            prepareOpenrcServiceInstallation(   path:  "#{workDirectoryPath}/Mit-Krb5kpropd-Init.d",
+            prepareOpenrcServiceInstallation(   path:  "#{workPath}/Mit-Krb5kpropd-Init.d",
                                                 name:   "mit-krb5kpropd")
         end
     end

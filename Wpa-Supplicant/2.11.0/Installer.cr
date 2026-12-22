@@ -35,47 +35,47 @@ class Target < ISM::Software
         CONFIG_SMARTCARD=y
         CONFIG_WPS=y
         CFLAGS += -I/usr/include/libnl3
-        CONFIG_CTRL_IFACE_DBUS=#{option("Dbus") ? "y" : "n"}
-        CONFIG_CTRL_IFACE_DBUS_NEW=#{option("Dbus") ? "y" : "n"}
-        CONFIG_CTRL_IFACE_DBUS_INTRO=#{option("Dbus") ? "y" : "n"}
+        CONFIG_CTRL_IFACE_DBUS=#{option(name: "Dbus") ? "y" : "n"}
+        CONFIG_CTRL_IFACE_DBUS_NEW=#{option(name: "Dbus") ? "y" : "n"}
+        CONFIG_CTRL_IFACE_DBUS_INTRO=#{option(name: "Dbus") ? "y" : "n"}
         CODE
-        fileWriteData("#{buildDirectoryPath}/.config",configData)
+        writeFile(path: "#{buildPath}/.config",data: configData)
     end
 
     def build
         super
 
-        makeSource( arguments:  "BINDIR=/usr/sbin LIBDIR=/usr/lib",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "BINDIR=/usr/sbin LIBDIR=/usr/lib",
+                    path:       buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin")
+        createDirectory(path: "#{stagedPath}usr/sbin")
 
-        moveFile(   "#{buildDirectoryPath}/wpa_cli",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/wpa_cli")
+        moveFile(   path: "#{buildPath}/wpa_cli",
+                    newPath: "#{stagedPath}usr/sbin/wpa_cli")
 
-        moveFile(   "#{buildDirectoryPath}/wpa_passphrase",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/wpa_passphrase")
+        moveFile(   path: "#{buildPath}/wpa_passphrase",
+                    newPath: "#{stagedPath}usr/sbin/wpa_passphrase")
 
-        moveFile(   "#{buildDirectoryPath}/wpa_supplicant",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/wpa_supplicant")
+        moveFile(   path: "#{buildPath}/wpa_supplicant",
+                    newPath: "#{stagedPath}usr/sbin/wpa_supplicant")
 
-        if option("Dbus")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/dbus-1/system-services")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/dbus-1/system.d")
+        if option(name: "Dbus")
+            createDirectory(path: "#{stagedPath}usr/share/dbus-1/system-services")
+            createDirectory(path: "#{stagedPath}etc/dbus-1/system.d")
 
-            moveFile(   "#{buildDirectoryPath}/dbus/fi.w1.wpa_supplicant1.service",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/dbus-1/system-services/fi.w1.wpa_supplicant1.service")
+            moveFile(   path: "#{buildPath}/dbus/fi.w1.wpa_supplicant1.service",
+                        newPath: "#{stagedPath}usr/share/dbus-1/system-services/fi.w1.wpa_supplicant1.service")
 
-            moveFile(   "#{buildDirectoryPath}/dbus/dbus-wpa_supplicant.conf",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}etc/dbus-1/system.d/wpa_supplicant.conf")
+            moveFile(   path: "#{buildPath}/dbus/dbus-wpa_supplicant.conf",
+                        newPath: "#{stagedPath}etc/dbus-1/system.d/wpa_supplicant.conf")
         end
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Wpa-Supplicant-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Wpa-Supplicant-Init.d",
                                                 name:   "wpa-supplicant")
         end
     end
@@ -83,8 +83,8 @@ class Target < ISM::Software
     def install
         super
 
-        if softwareIsInstalled("@Utilities-Main:Desktop-File-Utils")
-            runUpdateDesktopDatabaseCommand("-q")
+        if softwareIsInstalled(softwareName: "@Utilities-Main:Desktop-File-Utils")
+            runUpdateDesktopDatabaseCommand(arguments: "-q")
         end
     end
 
@@ -94,8 +94,8 @@ class Target < ISM::Software
 
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add wpa-supplicant default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add wpa-supplicant default")
             end
         end
     end
