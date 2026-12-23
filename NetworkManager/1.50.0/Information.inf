@@ -13,6 +13,11 @@ DEPENDENCIES
     @NetworkingLibraries-Main:Libndp>=1.8.0
     @Utilities-Main:Dbus>=1.14.8
     @SystemGroups-Main:Netdev>=0.1.0
+KERNELDEPENDENCIES
+    CONFIG_NET
+    CONFIG_INET
+    CONFIG_UNIX
+    CONFIG_PACKET
 OPTIONS
     name: Openrc
     description: Enable openrc support

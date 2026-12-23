@@ -14,3 +14,6 @@ DEPENDENCIES
     @BaseLibraries-Main:Libcap>=2.69.0
     @BaseLibraries-Main:Libelf>=0.189.0
     @BaseLibraries-Main:Zlib>=1.2.13
+KERNELDEPENDENCIES
+    CONFIG_NET
+    CONFIG_INET

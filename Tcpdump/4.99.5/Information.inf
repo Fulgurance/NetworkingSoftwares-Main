@@ -11,3 +11,6 @@ WEBSITE
 DEPENDENCIES
     @ProgrammingTools-Main:Cmake>=3.27.2
     @NetworkingLibraries-Main:Libpcap>=1.10.4
+KERNELDEPENDENCIES
+    CONFIG_NET
+    CONFIG_PACKET

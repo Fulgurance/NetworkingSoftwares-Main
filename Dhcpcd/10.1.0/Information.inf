@@ -10,6 +10,10 @@ WEBSITE
     https://github.com/NetworkConfiguration/dhcpcd/
 DEPENDENCIES
     @SystemUsers-Main:Dhcpcd>=0.1.0
+KERNELDEPENDENCIES
+    CONFIG_NET
+    CONFIG_INET
+    CONFIG_PACKET
 OPTIONS
     name: Openrc
     description: Enable openrc support
