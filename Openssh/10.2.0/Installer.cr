@@ -69,23 +69,11 @@ class Target < ISM::Software
             account   include     system-account
             session   required    pam_env.so
             session   required    pam_limits.so
+            session   required    pam_loginuid.so
             session   include     system-session
             password  include     system-password
             CODE
             writeFile(path: "#{stagedPath}/etc/pam.d/sshd",data: pamLoginData)
-
-            if pathExists?(path: "/etc/pam.d/sshd", type: :target)
-                copyFile(   path: "/etc/pam.d/sshd",
-                            targetPath: "#{stagedPath}etc/pam.d/sshd")
-            else
-                createFile(path: "#{stagedPath}etc/pam.d/sshd")
-            end
-
-            sshdData = <<-CODE
-            session  required    pam_loginuid.so
-            session  optional    pam_elogind.so
-            CODE
-            addMissingFileContent(path: "#{stagedPath}etc/pam.d/sshd",data: sshdData)
 
             sshdConfigData = <<-CODE
             UsePAM yes
