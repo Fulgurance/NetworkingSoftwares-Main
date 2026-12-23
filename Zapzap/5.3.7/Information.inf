@@ -16,3 +16,17 @@ DEPENDENCIES
     @PythonLibraries-Main:Dbus-Python>=0.0.0
     @PythonLibraries-Main:Python-Gettext>=0.0.0
     @PythonLibraries-Main:PyQt6-Sip>=13.8.0
+ALLOWEDLOCALTOOLS
+    name: Setup
+    type: Script
+    interpreter: Python
+    location: Source
+    path: setup.py
+    phases: Build PrepareInstallation
+ALLOWEDARGUMENTS
+    tool: Setup
+    sequence: build
+    phases: Build
+    tool: Setup
+    sequence: install --root ${stagedPath} --install-scripts /usr/bin --single-version-externally-managed
+    phases: PrepareInstallation

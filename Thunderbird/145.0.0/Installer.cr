@@ -35,9 +35,10 @@ class Target < ISM::Software
     def configure
         super
 
-        runPythonCommand(   arguments:      "./mach configure",
-                            path:           buildPath,
-                            environment:    {   "CC" => "#{get(variable: "LLVM_DIR")}/bin/clang",
+        runLocalTool(name: "Mach",
+                     arguments: "configure",
+                     path: buildPath,
+                     environment: {   "CC" => "#{get(variable: "LLVM_DIR")}/bin/clang",
                                                 "CXX" => "#{get(variable: "LLVM_DIR")}/bin/clang++",
                                                 "CLANG_PATH" => "#{get(variable: "LLVM_DIR")}/bin/clang",
                                                 "LIBCLANG_PATH" => "#{get(variable: "LLVM_DIR")}/lib"})
@@ -46,16 +47,18 @@ class Target < ISM::Software
     def build
         super
 
-        runPythonCommand(   arguments:      "./mach build",
-                            path:           buildPath)
+        runLocalTool(name: "Mach",
+                     arguments: "build",
+                     path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        runPythonCommand(   arguments:      "./mach install",
-                            path:           buildPath,
-                            environment:    {"DESTDIR" => "#{stagedPath}"})
+        runLocalTool(name: "Mach",
+                     arguments: "install",
+                     path: buildPath,
+                     environment: {"DESTDIR" => "#{stagedPath}"})
 
         createDirectory(path: "#{stagedPath}usr/share/applications")
 

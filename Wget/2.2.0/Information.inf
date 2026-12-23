@@ -16,3 +16,13 @@ OPTIONS
     active: true
     dependencies:
         @SecuritySoftwares-Main:Make-Ca>=1.12.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --sysconfdir=/etc --with-ssl=openssl
+    phases: Configure

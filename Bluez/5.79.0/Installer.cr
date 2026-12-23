@@ -10,13 +10,14 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --sysconfdir=/etc       \
-                                    --localstatedir=/var    \
-                                    --enable-library        \
-                                    --disable-manpages      \
-                                    --disable-systemd",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --sysconfdir=/etc       \
+                                 --localstatedir=/var    \
+                                 --enable-library        \
+                                 --disable-manpages      \
+                                 --disable-systemd",
+                     path: buildPath)
     end
 
     def build

@@ -2,10 +2,11 @@ class Target < ISM::Software
     
     def configure
         super
-        runConfigureCommand(arguments:  "--prefix=/usr      \
-                                    --sysconfdir=/etc   \
-                                    --with-ssl=openssl",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr      \
+                                 --sysconfdir=/etc   \
+                                 --with-ssl=openssl",
+                     path: buildPath)
     end
 
     def build

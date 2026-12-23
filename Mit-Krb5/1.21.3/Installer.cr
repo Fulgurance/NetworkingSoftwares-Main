@@ -3,15 +3,16 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr              \
-                                    --sysconfdir=/etc           \
-                                    --localstatedir=/var/lib    \
-                                    --runstatedir=/run          \
-                                    --with-system-et            \
-                                    --with-system-ss            \
-                                    --with-system-verto=no      \
-                                    --enable-dns-for-realm",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr              \
+                                 --sysconfdir=/etc           \
+                                 --localstatedir=/var/lib    \
+                                 --runstatedir=/run          \
+                                 --with-system-et            \
+                                 --with-system-ss            \
+                                 --with-system-verto=no      \
+                                 --enable-dns-for-realm",
+                     path: buildPath)
     end
 
     def build

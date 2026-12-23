@@ -24,15 +24,16 @@ class Target < ISM::Software
             platformOptions = Default::Enabled
         end
 
-        runConfigureCommand(arguments:  "--prefix=/usr                                          \
-                                    #{platformOptions}                                      \
-                                    --sysconfdir=/etc/ssh                                   \
-                                    --with-privsep-path=/var/lib/sshd                       \
-                                    --with-default-path=/usr/bin                            \
-                                    --with-superuser-path=/usr/sbin:/usr/bin                \
-                                    #{linuxPamMode}                                         \
-                                    --with-pid-dir=/run",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                                          \
+                                 #{platformOptions}                                      \
+                                 --sysconfdir=/etc/ssh                                   \
+                                 --with-privsep-path=/var/lib/sshd                       \
+                                 --with-default-path=/usr/bin                            \
+                                 --with-superuser-path=/usr/sbin:/usr/bin                \
+                                 #{linuxPamMode}                                         \
+                                 --with-pid-dir=/run",
+                     path: buildPath)
     rescue ismFailure
         ISM::Error.propagate(ismFailure)
     end

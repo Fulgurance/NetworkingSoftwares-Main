@@ -3,13 +3,14 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --sysconfdir=/etc       \
-                                    --localstatedir=/var    \
-                                    --mandir=/usr/share/man \
-                                    --disable-static        \
-                                    #{option(name: "Nghttp2") ? "" : "--disable-doh"}",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --sysconfdir=/etc       \
+                                 --localstatedir=/var    \
+                                 --mandir=/usr/share/man \
+                                 --disable-static        \
+                                 #{option(name: "Nghttp2") ? "" : "--disable-doh"}",
+                     path: buildPath)
     end
 
     def build

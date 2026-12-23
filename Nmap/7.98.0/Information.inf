@@ -17,3 +17,13 @@ DEPENDENCIES
     @PythonLibraries-Main:PyGobject>=3.50.0
     @PythonLibraries-Main:Pyproject-Hooks>=1.2.0
     @PythonLibraries-Main:Packaging>=25.0.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

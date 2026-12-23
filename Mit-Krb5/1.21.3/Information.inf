@@ -40,3 +40,13 @@ OPTIONS
     description: Enable yasm support
     dependencies:
         @ProgrammingTools-Main:Yasm>=1.3.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: src/configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --sysconfdir=/etc --localstatedir=/var/lib --runstatedir=/run --with-system-et --with-system-ss --with-system-verto=no --enable-dns-for-realm
+    phases: Configure

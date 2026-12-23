@@ -26,3 +26,13 @@ OPTIONS
     active: true
     dependencies:
         @NetworkingLibraries-Main:Nghttp2>=1.55.1
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --sysconfdir=/etc --localstatedir=/var --mandir=/usr/share/man --disable-static {{|--disable-doh}}
+    phases: Configure

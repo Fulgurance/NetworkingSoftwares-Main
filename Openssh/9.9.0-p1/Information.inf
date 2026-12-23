@@ -36,3 +36,13 @@ OPTIONS
     description: Enable krb5 support
     dependencies:
         @NetworkingSoftwares-Main:Krb5>=1.21.2
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr {{--without-xauth|--with-xauth=/usr/bin/xauth}} --sysconfdir=/etc/ssh --with-privsep-path=/var/lib/sshd --with-default-path=/usr/bin --with-superuser-path=/usr/sbin:/usr/bin {{--without-pam|--with-pam}} --with-pid-dir=/run
+    phases: Configure

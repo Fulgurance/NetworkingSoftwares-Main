@@ -42,3 +42,13 @@ OPTIONS
     description: Enable vala support
     dependencies:
         @ProgrammingLanguages-Main:Vala>=0.56.11
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --disable-maintainer-mode --with-systemd-journal=no --with-systemd-suspend-resume --enable-introspection={{yes|no}} {{--with-mbim|--without-mbim}} {{--with-qmi|--without-qmi}}
+    phases: Configure

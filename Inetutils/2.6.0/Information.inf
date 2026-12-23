@@ -11,3 +11,13 @@ WEBSITE
 DEPENDENCIES
     @SecurityLibraries-Main:Libxcrypt>=4.4.36
     @BaseLibraries-Main:Readline>=8.2.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --bindir=/usr/bin --localstatedir=/var --disable-logger --disable-whois --disable-rcp --disable-rexec --disable-rlogin --disable-rsh --disable-server
+    phases: Configure
