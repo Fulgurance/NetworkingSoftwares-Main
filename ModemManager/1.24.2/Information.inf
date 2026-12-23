@@ -9,6 +9,7 @@ DESCRIPTION
 WEBSITE
     https://gitlab.freedesktop.org/mobile-broadband/ModemManager
 DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
     @BaseLibraries-Main:Libgudev>=238.0.0
 OPTIONS
     name: Elogind

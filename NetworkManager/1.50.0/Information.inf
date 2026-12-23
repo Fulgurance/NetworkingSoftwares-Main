@@ -9,6 +9,7 @@ DESCRIPTION
 WEBSITE
     https://gitlab.freedesktop.org/NetworkManager/NetworkManager
 DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
     @BaseLibraries-Main:Jansson>=2.14.0
     @NetworkingLibraries-Main:Libndp>=1.8.0
     @Utilities-Main:Dbus>=1.14.8
