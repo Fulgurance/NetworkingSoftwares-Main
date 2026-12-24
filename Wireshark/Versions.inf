@@ -1,0 +1,7 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: Main
+    releases:
+        4.4.1
+        4.6.1

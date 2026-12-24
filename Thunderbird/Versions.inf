@@ -1,0 +1,14 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: 115
+    releases:
+        115.2.0
+
+    name: 132
+    releases:
+        132.0.0
+
+    name: 145
+    releases:
+        145.0.0

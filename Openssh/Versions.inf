@@ -1,0 +1,11 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: 9
+    releases:
+        9.4p1
+        9.9p1
+
+    name: 10
+    releases:
+        10.2

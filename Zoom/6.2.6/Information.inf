@@ -9,8 +9,8 @@ DESCRIPTION
 WEBSITE
     https://zoom.us/
 DEPENDENCIES
-    @QtLibraries-Main:Qtdeclarative>=5.0.0 ~ <6.0.0
+    @QtLibraries-Main:Qtdeclarative[5]>=5.0.0
     @QtLibraries-Main:Qtgraphicaleffects>=5.0.0 ~ <6.0.0
-    @QtLibraries-Main:Qtsvg>=5.0.0 ~ <6.0.0
-    @QtLibraries-Main:Qtwayland>=5.0.0 ~ <6.0.0
+    @QtLibraries-Main:Qtsvg[5]>=5.0.0
+    @QtLibraries-Main:Qtwayland[5]>=5.0.0
     @QtLibraries-Main:Qtx11extras>=5.0.0 ~ <6.0.0

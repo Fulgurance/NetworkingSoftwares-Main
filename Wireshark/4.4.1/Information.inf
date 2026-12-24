@@ -13,7 +13,7 @@ DEPENDENCIES
     @ProgrammingTools-Main:Cmake>=3.27.2
     @BaseLibraries-Main:Glib>=2.76.4
     @SecurityLibraries-Main:Libgcrypt>=1.10.2
-    @QtLibraries-Main:Qtbase>=5.0.0 ~ <6.0.0
+    @QtLibraries-Main:Qtbase[5]>=5.0.0
     @NetworkingLibraries-Main:C-Ares>=1.19.1
     @MultimediaLibraries-Main:Speexdsp>=1.2.1
 KERNELDEPENDENCIES

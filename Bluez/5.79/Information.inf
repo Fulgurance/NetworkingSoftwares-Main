@@ -1,0 +1,59 @@
+NAME
+    Bluez
+VERSION
+    5.79
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Manages Bluetooth adapters, device pairing and wireless services on Linux systems.
+WEBSITE
+    https://www.bluez.org/
+DEPENDENCIES
+    @Utilities-Main:Dbus>=1.14.8
+    @BaseLibraries-Main:Glib>=2.76.4
+    @BaseLibraries-Main:Libical>=3.0.16
+KERNELDEPENDENCIES
+    CONFIG_HID_SUPPORT
+    CONFIG_HID
+    CONFIG_USB_SUPPORT
+    CONFIG_USB
+    CONFIG_MMC
+    CONFIG_EXPERT
+    CONFIG_TIMERFD
+    CONFIG_EVENTFD
+    CONFIG_NET
+    CONFIG_BT
+    CONFIG_BT_BREDR
+    CONFIG_BT_RFCOMM
+    CONFIG_BT_RFCOMM_TTY
+    CONFIG_BT_BNEP
+    CONFIG_BT_BNEP_MC_FILTER
+    CONFIG_BT_BNEP_PROTO_FILTER
+    CONFIG_BT_HIDP
+    CONFIG_BT_HCIBTUSB
+    CONFIG_BT_HCIBTSDIO
+    CONFIG_BT_HCIUART
+    CONFIG_RFKILL
+    CONFIG_CRYPTO
+    CONFIG_CRYPTO_USER
+    CONFIG_CRYPTO_AES
+    CONFIG_CRYPTO_CCM
+    CONFIG_CRYPTO_CMAC
+    CONFIG_CRYPTO_USER_API_HASH
+    CONFIG_CRYPTO_USER_API_SKCIPHER
+    CONFIG_CRYPTO_USER_API_AEAD
+OPTIONS
+    name: Openrc
+    description: Enable openrc support
+    dependencies:
+        @InitSystems-Main:Openrc>=0.46.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --sysconfdir=/etc --localstatedir=/var --enable-library --disable-manpages --disable-systemd
+    phases: Configure

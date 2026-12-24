@@ -1,0 +1,48 @@
+NAME
+    Openssh
+VERSION
+    9.9p1
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Supports encrypted remote login, file transfers and command execution over SSH.
+WEBSITE
+    https://www.openssh.com/
+DEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+KERNELDEPENDENCIES
+    CONFIG_NET
+    CONFIG_INET
+    CONFIG_TTY
+    CONFIG_UNIX98_PTYS
+OPTIONS
+    name: Openrc
+    description: Enable openrc support
+    dependencies:
+        @InitSystems-Main:Openrc>=0.46.0
+
+    name: Linux-Pam
+    description: Enable linux-pam support
+    active: true
+    dependencies:
+        @SecuritySoftwares-Main:Linux-Pam>=1.5.3
+
+    name: Xauth
+    description: Use xauth for X11 forwarding
+    dependencies:
+        @XorgBase-Main:Xauth>=1.1.2
+
+    name: Krb5
+    description: Enable krb5 support
+    dependencies:
+        @NetworkingSoftwares-Main:Krb5>=1.21.2
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr {{--without-xauth|--with-xauth=/usr/bin/xauth}} --sysconfdir=/etc/ssh --with-privsep-path=/var/lib/sshd --with-default-path=/usr/bin --with-superuser-path=/usr/sbin:/usr/bin {{--without-pam|--with-pam}} --with-pid-dir=/run
+    phases: Configure

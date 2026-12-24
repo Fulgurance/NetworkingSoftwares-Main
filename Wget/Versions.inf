@@ -1,0 +1,10 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: 1
+    releases:
+        1.21.4
+
+    name: 2
+    releases:
+        2.2.0
