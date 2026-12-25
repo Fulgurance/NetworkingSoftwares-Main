@@ -71,7 +71,7 @@ OPTIONS
     name: Pygobject
     description: Enable pygobject support
     dependencies:
-        @BaseLibraries-Main:Pygobject>=3.44.1
+        @PythonLibraries-Main:PyGobject>=3.44.1
 
     name: Elogind
     description: Enable elogind support

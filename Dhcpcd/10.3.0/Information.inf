@@ -23,7 +23,7 @@ OPTIONS
     name: Llvm
     description: Enable llvm support
     dependencies:
-        @ProgrammingLanguagess-Main:Llvm>=16.0.5(Clang)
+        @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script
