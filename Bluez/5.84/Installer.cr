@@ -38,25 +38,9 @@ class Target < ISM::Software
         copyFile(   path: "#{buildPath}/src/main.conf",
                     targetPath: "#{stagedPath}/etc/bluetooth/main.conf")
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Bluetooth-Init.d",
-                                                name:   "bluetooth")
-        end
-
         createSymlink(   target: "../libexec/bluetooth/bluetoothd",
                     path:   "#{stagedPath}/usr/sbin/bluetoothd",
                     type:   :symbolicLinkByOverwrite)
-    end
-
-    def deploy
-        super
-
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add bluetooth default")
-            end
-        end
     end
 
 end

@@ -34,3 +34,10 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --sysconfdir=/etc --libexecdir=/usr/lib/dhcpcd --dbdir=/var/lib/dhcpcd --runstatedir=/run --privsepuser=dhcpcd
     phases: Configure
+SERVICES
+    name: dhcpcd
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Dhcpcd-Init.d

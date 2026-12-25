@@ -74,30 +74,6 @@ class Target < ISM::Software
                         newPath: "#{stagedPath}etc/dbus-1/system.d/wpa_supplicant.conf")
         end
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Wpa-Supplicant-Init.d",
-                                                name:   "wpa-supplicant")
-        end
-    end
-
-    def install
-        super
-
-        if softwareIsInstalled(softwareName: "@Utilities-Main:Desktop-File-Utils")
-            runUpdateDesktopDatabaseCommand(arguments: "-q")
-        end
-    end
-
-    def deploy
-        super
-
-
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add wpa-supplicant default")
-            end
-        end
     end
 
 end

@@ -16,3 +16,13 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
+NOTICES
+    title: User access
+    description: Add the user to the [group]nordvpn[/group] group
+SERVICES
+    name: nordvpn
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Nordvpn-Init.d

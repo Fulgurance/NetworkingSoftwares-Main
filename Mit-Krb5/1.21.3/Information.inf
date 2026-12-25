@@ -50,3 +50,22 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --sysconfdir=/etc --localstatedir=/var/lib --runstatedir=/run --with-system-et --with-system-ss --with-system-verto=no --enable-dns-for-realm
     phases: Configure
+SERVICES
+    name: mit-krb5kadmind
+    stage: Default
+    activation: Manual
+    option: Openrc
+    definitions:
+        Openrc: Work/Mit-Krb5kadmind-Init.d
+    name: mit-krb5kdc
+    stage: Default
+    activation: Manual
+    option: Openrc
+    definitions:
+        Openrc: Work/Mit-Krb5kdc-Init.d
+    name: mit-krb5kpropd
+    stage: Default
+    activation: Manual
+    option: Openrc
+    definitions:
+        Openrc: Work/Mit-Krb5kpropd-Init.d

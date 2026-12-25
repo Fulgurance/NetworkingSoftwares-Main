@@ -114,3 +114,10 @@ OPTIONS
     description: Enable ppp support
     dependencies:
         @NetworkingSoftwares-Main:Ppp>=2.5.0
+SERVICES
+    name: networkmanager
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/NetworkManager-Init.d

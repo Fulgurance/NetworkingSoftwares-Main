@@ -46,3 +46,10 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr {{--without-xauth|--with-xauth=/usr/bin/xauth}} --sysconfdir=/etc/ssh --with-privsep-path=/var/lib/sshd --with-default-path=/usr/bin --with-superuser-path=/usr/sbin:/usr/bin {{--without-pam|--with-pam}} --with-pid-dir=/run
     phases: Configure
+SERVICES
+    name: sshd
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Sshd-Init.d

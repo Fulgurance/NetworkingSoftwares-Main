@@ -50,21 +50,6 @@ class Target < ISM::Software
         moveFile(   path: "#{sourcePath}/10-openrc-status",
                     newPath: "#{stagedPath}etc/NetworkManager/dispatcher.d/10-openrc-status")
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/NetworkManager-Init.d",
-                                                name:   "networkmanager")
-        end
-    end
-
-    def deploy
-        super
-
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add networkmanager default")
-            end
-        end
     end
 
 end

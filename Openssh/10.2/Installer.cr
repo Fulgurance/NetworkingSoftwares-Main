@@ -34,16 +34,12 @@ class Target < ISM::Software
                                  #{linuxPamMode}                                         \
                                  --with-pid-dir=/run",
                      path: buildPath)
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
     end
 
     def build
         super
 
         runMakeCommand(path: buildPath)
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
     end
 
     def prepareInstallation
@@ -82,33 +78,6 @@ class Target < ISM::Software
             addMissingFileContent(path: "#{stagedPath}etc/ssh/sshd_config",data: sshdConfigData)
         end
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Sshd-Init.d",
-                                                name:   "sshd")
-        end
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
-    end
-
-    def install
-        super
-
-        runSshKeygenCommand(arguments: "-A")
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
-    end
-
-    def deploy
-        super
-
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add sshd default")
-            end
-        end
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
     end
 
 end

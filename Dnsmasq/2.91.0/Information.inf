@@ -15,3 +15,13 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
+NOTICES
+    title: User access
+    description: Add the user to the [group]dnsmasq[/group] group
+SERVICES
+    name: dnsmasq
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Dnsmasq-Init.d

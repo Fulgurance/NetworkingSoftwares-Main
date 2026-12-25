@@ -43,3 +43,10 @@ OPTIONS
     description: Enable qtbase support
     dependencies:
         @QtLibraries-Main:Qtbase>=5.0.0
+SERVICES
+    name: wpa-supplicant
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Wpa-Supplicant-Init.d

@@ -51,16 +51,6 @@ class Target < ISM::Software
         CODE
         writeFile(path: "#{stagedPath}etc/conf.d/mit-krb5kpropd",data: mitKrb5kpropdData)
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:  "#{workPath}/Mit-Krb5kadmind-Init.d",
-                                                name:   "mit-krb5kadmind")
-
-            prepareOpenrcServiceInstallation(   path:  "#{workPath}/Mit-Krb5kdc-Init.d",
-                                                name:   "mit-krb5kdc")
-
-            prepareOpenrcServiceInstallation(   path:  "#{workPath}/Mit-Krb5kpropd-Init.d",
-                                                name:   "mit-krb5kpropd")
-        end
     end
 
 end

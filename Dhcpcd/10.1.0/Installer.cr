@@ -27,21 +27,6 @@ class Target < ISM::Software
 
         createDirectory(path: "#{stagedPath}var/lib/dhcpcd")
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Dhcpcd-Init.d",
-                                                name:   "dhcpcd")
-        end
-    end
-
-    def deploy
-        super
-
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add dhcpcd default")
-            end
-        end
     end
 
 end

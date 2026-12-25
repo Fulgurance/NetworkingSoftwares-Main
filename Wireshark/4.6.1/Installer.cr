@@ -4,7 +4,7 @@ class Target < ISM::Software
         @buildDirectory = true
         super
     end
-    
+
     def configure
         super
 
@@ -15,7 +15,7 @@ class Target < ISM::Software
                                     ..",
                         path:       buildPath)
     end
-    
+
     def build
         super
 
@@ -28,13 +28,6 @@ class Target < ISM::Software
         runNinjaCommand(arguments:      "install",
                         path:           buildPath,
                         environment:    {"DESTDIR" => "#{stagedPath}"})
-    end
-
-
-    def showInformations
-        super
-
-        showInfo(message: "After the installation, if you wish a user able to use wireshark, add it in the wireshark system group")
     end
 
 end
