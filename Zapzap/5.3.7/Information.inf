@@ -9,12 +9,12 @@ DESCRIPTION
 WEBSITE
     https://github.com/rafatosta/zapzap
 DEPENDENCIES
-    @ProgrammingTools-Main:Setuptools>=0.0.0
+    @ProgrammingTools-Main:Setuptools
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
-    @PythonLibraries-Main:PyQt6>=0.0.0
-    @PythonLibraries-Main:PyQt6-WebEngine>=0.0.0
-    @PythonLibraries-Main:Dbus-Python>=0.0.0
-    @PythonLibraries-Main:Python-Gettext>=0.0.0
+    @PythonLibraries-Main:PyQt6
+    @PythonLibraries-Main:PyQt6-WebEngine
+    @PythonLibraries-Main:Dbus-Python
+    @PythonLibraries-Main:Python-Gettext
     @PythonLibraries-Main:PyQt6-Sip>=13.8.0
 ALLOWEDLOCALTOOLS
     name: Setup
