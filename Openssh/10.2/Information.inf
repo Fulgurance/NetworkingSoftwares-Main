@@ -10,6 +10,13 @@ WEBSITE
     https://www.openssh.com/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+BUILDDEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_INET
@@ -20,21 +27,29 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
+    buildDependencies:
+        @InitSystems-Main:Openrc>=0.46.0
 
     name: Linux-Pam
     description: Enable linux-pam support
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
+    buildDependencies:
+        @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 
     name: Xauth
     description: Use xauth for X11 forwarding
     dependencies:
         @XorgBase-Main:Xauth>=1.1.2
+    buildDependencies:
+        @XorgBase-Main:Xauth>=1.1.2
 
     name: Krb5
     description: Enable krb5 support
     dependencies:
+        @NetworkingSoftwares-Main:Krb5>=1.21.2
+    buildDependencies:
         @NetworkingSoftwares-Main:Krb5>=1.21.2
 ALLOWEDLOCALTOOLS
     name: Configure

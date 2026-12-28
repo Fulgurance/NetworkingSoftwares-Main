@@ -10,6 +10,13 @@ WEBSITE
     https://w1.fi
 DEPENDENCIES
     @NetworkingLibraries-Main:Libnl>=3.7.0
+BUILDDEPENDENCIES
+    @NetworkingLibraries-Main:Libnl>=3.7.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_WIRELESS
@@ -22,10 +29,14 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
+    buildDependencies:
+        @InitSystems-Main:Openrc>=0.46.0
 
     name: Desktop-File-Utils
     description: Enable desktop-file-utils support to run update-desktop-database
     dependencies:
+        @Utilities-Main:Desktop-File-Utils>=0.26.0
+    buildDependencies:
         @Utilities-Main:Desktop-File-Utils>=0.26.0
 
     name: Dbus
@@ -33,15 +44,21 @@ OPTIONS
     active: true
     dependencies:
         @Utilities-Main:Dbus>=1.14.8
+    buildDependencies:
+        @Utilities-Main:Dbus>=1.14.8
 
     name: Libxml2
     description: Enable libxml2 support (required for NetworkManager)
     dependencies:
         @BaseLibraries-Main:Libxml2>=2.10.4
+    buildDependencies:
+        @BaseLibraries-Main:Libxml2>=2.10.4
 
     name: Qtbase
     description: Enable qtbase support
     dependencies:
+        @QtLibraries-Main:Qtbase>=5.0.0
+    buildDependencies:
         @QtLibraries-Main:Qtbase>=5.0.0
 SERVICES
     name: wpa-supplicant

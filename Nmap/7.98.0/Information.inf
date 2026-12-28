@@ -17,6 +17,20 @@ DEPENDENCIES
     @PythonLibraries-Main:PyGobject>=3.50.0
     @PythonLibraries-Main:Pyproject-Hooks>=1.2.0
     @PythonLibraries-Main:Packaging>=25.0
+BUILDDEPENDENCIES
+    @ProgrammingTools-Main:Build>=1.2.2
+    @BaseLibraries-Main:Liblinear>=2.48
+    @BaseLibraries-Main:Libcap>=2.69.0
+    @NetworkingLibraries-Main:Libssh2>=1.11.0
+    @ProgrammingLanguages-Main:Lua>=5.4.7
+    @PythonLibraries-Main:PyGobject>=3.50.0
+    @PythonLibraries-Main:Pyproject-Hooks>=1.2.0
+    @PythonLibraries-Main:Packaging>=25.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script

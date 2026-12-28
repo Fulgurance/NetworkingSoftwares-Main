@@ -10,6 +10,15 @@ WEBSITE
     https://github.com/ppp-project/ppp
 DEPENDENCIES
     @BaseLibraries-Main:Libcap>=2.69.0
+BUILDDEPENDENCIES
+    @BaseLibraries-Main:Libcap>=2.69.0
+    @ProgrammingTools-Main:Autoconf
+    @ProgrammingTools-Main:Automake
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_INET

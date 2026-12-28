@@ -9,11 +9,18 @@ DESCRIPTION
 WEBSITE
     https://gitlab.freedesktop.org/NetworkManager/NetworkManager
 DEPENDENCIES
-    @ProgrammingTools-Main:Meson>=1.6.0
     @BaseLibraries-Main:Jansson>=2.14
     @NetworkingLibraries-Main:Libndp>=1.8.0
     @Utilities-Main:Dbus>=1.14.8
     @SystemGroups-Main:Netdev>=0.1.0
+BUILDDEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
+    @BaseLibraries-Main:Jansson>=2.14
+    @NetworkingLibraries-Main:Libndp>=1.8.0
+    @Utilities-Main:Dbus>=1.14.8
+    @ProgrammingTools-Main:Binutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Ninja
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_INET
@@ -24,10 +31,14 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
+    buildDependencies:
+        @InitSystems-Main:Openrc>=0.46.0
 
     name: Curl
     description: Enable curl support
     dependencies:
+        @NetworkingLibraries-Main:Curl>=8.2.1
+    buildDependencies:
         @NetworkingLibraries-Main:Curl>=8.2.1
 
     name: Dhcpcd
@@ -35,20 +46,28 @@ OPTIONS
     active: true
     dependencies:
         @NetworkingSoftwares-Main:Dhcpcd>=10.0.2
+    buildDependencies:
+        @NetworkingSoftwares-Main:Dhcpcd>=10.0.2
 
     name: Gobject-Introspection
     description: Enable gobject-introspection support
     dependencies:
+        @BaseLibraries-Main:Gobject-Introspection>=1.76.1
+    buildDependencies:
         @BaseLibraries-Main:Gobject-Introspection>=1.76.1
 
     name: Iptables
     description: Enable iptables support
     dependencies:
         @Utilities-Main:Iptables>=1.8.9
+    buildDependencies:
+        @Utilities-Main:Iptables>=1.8.9
 
     name: Newt
     description: Enable newt support
     dependencies:
+        @GraphicsLibraries-Main:Newt>=0.52.23
+    buildDependencies:
         @GraphicsLibraries-Main:Newt>=0.52.23
 
     name: Nss
@@ -56,10 +75,14 @@ OPTIONS
     active: true
     dependencies:
         @SecurityLibraries-Main:Nss>=3.92.0
+    buildDependencies:
+        @SecurityLibraries-Main:Nss>=3.92.0
 
     name: Gnutls
     description: Enable gnutls support
     dependencies:
+        @SecurityLibraries-Main:Gnutls>=3.8.1
+    buildDependencies:
         @SecurityLibraries-Main:Gnutls>=3.8.1
 
     name: Polkit
@@ -67,10 +90,14 @@ OPTIONS
     active: true
     dependencies:
         @SecuritySoftwares-Main:Polkit>=123.0.0
+    buildDependencies:
+        @SecuritySoftwares-Main:Polkit>=123.0.0
 
     name: Pygobject
     description: Enable pygobject support
     dependencies:
+        @PythonLibraries-Main:PyGobject>=3.44.1
+    buildDependencies:
         @PythonLibraries-Main:PyGobject>=3.44.1
 
     name: Elogind
@@ -78,10 +105,14 @@ OPTIONS
     active: true
     dependencies:
         @Utilities-Main:Elogind>=252.9.0
+    buildDependencies:
+        @Utilities-Main:Elogind>=252.9.0
 
     name: Vala
     description: Enable vala support
     dependencies:
+        @ProgrammingLanguages-Main:Vala>=0.56.11
+    buildDependencies:
         @ProgrammingLanguages-Main:Vala>=0.56.11
 
     name: Wpa-Supplicant
@@ -89,30 +120,42 @@ OPTIONS
     active: true
     dependencies:
         @NetworkingSoftwares-Main:Wpa-Supplicant>=2.10.0(Dbus,Libxml2)
+    buildDependencies:
+        @NetworkingSoftwares-Main:Wpa-Supplicant>=2.10.0(Dbus,Libxml2)
 
     name: Upower
     description: Enable upower support
     dependencies:
+        @Utilities-Main:Upower>=1.90.2
+    buildDependencies:
         @Utilities-Main:Upower>=1.90.2
 
     name: Bluez
     description: Enable bluez support
     dependencies:
         @NetworkingSoftwares-Main:Bluez>=5.68.0
+    buildDependencies:
+        @NetworkingSoftwares-Main:Bluez>=5.68.0
 
     name: Libpsl
     description: Enable libpsl support
     dependencies:
+        @NetworkingLibraries-Main:Libpsl>=0.21.2
+    buildDependencies:
         @NetworkingLibraries-Main:Libpsl>=0.21.2
 
     name: ModemManager
     description: Enable modemmanager support
     dependencies:
         @NetworkingSoftwares-Main:ModemManager>=1.18.12
+    buildDependencies:
+        @NetworkingSoftwares-Main:ModemManager>=1.18.12
 
     name: Ppp
     description: Enable ppp support
     dependencies:
+        @NetworkingSoftwares-Main:Ppp>=2.5.0
+    buildDependencies:
         @NetworkingSoftwares-Main:Ppp>=2.5.0
 SERVICES
     name: networkmanager

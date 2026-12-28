@@ -10,6 +10,12 @@ WEBSITE
     https://github.com/NetworkConfiguration/dhcpcd/
 DEPENDENCIES
     @SystemUsers-Main:Dhcpcd>=0.1.0
+BUILDDEPENDENCIES
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_INET
@@ -19,10 +25,14 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
+    buildDependencies:
+        @InitSystems-Main:Openrc>=0.46.0
 
     name: Llvm
     description: Enable llvm support
     dependencies:
+        @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
+    buildDependencies:
         @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
 ALLOWEDLOCALTOOLS
     name: Configure

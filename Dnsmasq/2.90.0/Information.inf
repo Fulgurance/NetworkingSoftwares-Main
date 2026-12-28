@@ -10,10 +10,18 @@ WEBSITE
     https://thekelleys.org.uk/dnsmasq/doc.html
 DEPENDENCIES
     @SystemUsers-Main:Dnsmasq>=0.1.0
+BUILDDEPENDENCIES
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
+        @InitSystems-Main:Openrc>=0.52.1
+    buildDependencies:
         @InitSystems-Main:Openrc>=0.52.1
 NOTICES
     title: User access

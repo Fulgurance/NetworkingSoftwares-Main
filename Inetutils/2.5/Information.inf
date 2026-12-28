@@ -11,6 +11,14 @@ WEBSITE
 DEPENDENCIES
     @SecurityLibraries-Main:Libxcrypt>=4.4.36
     @BaseLibraries-Main:Readline>=8.2
+BUILDDEPENDENCIES
+    @SecurityLibraries-Main:Libxcrypt>=4.4.36
+    @BaseLibraries-Main:Readline>=8.2
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script

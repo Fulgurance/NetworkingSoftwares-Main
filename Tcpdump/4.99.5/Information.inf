@@ -9,8 +9,13 @@ DESCRIPTION
 WEBSITE
     https://github.com/the-tcpdump-group/tcpdump
 DEPENDENCIES
+    @NetworkingLibraries-Main:Libpcap>=1.10.4
+BUILDDEPENDENCIES
     @ProgrammingTools-Main:Cmake>=3.27.2
     @NetworkingLibraries-Main:Libpcap>=1.10.4
+    @ProgrammingTools-Main:Binutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Ninja
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_PACKET
