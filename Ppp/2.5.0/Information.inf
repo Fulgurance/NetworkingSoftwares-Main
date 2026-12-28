@@ -12,17 +12,27 @@ DEPENDENCIES
     @BaseLibraries-Main:Libcap>=2.69.0
 BUILDDEPENDENCIES
     @BaseLibraries-Main:Libcap>=2.69.0
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
+
     CONFIG_INET
+
     CONFIG_NETDEVICES
+
     CONFIG_PPP
+
     CONFIG_PPP_ASYNC
+
     CONFIG_TTY
 ALLOWEDLOCALTOOLS
     name: Configure

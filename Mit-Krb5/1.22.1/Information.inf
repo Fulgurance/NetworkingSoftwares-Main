@@ -12,10 +12,15 @@ DEPENDENCIES
     @FileSystems-Main:E2fsprogs>=1.47.0
 BUILDDEPENDENCIES
     @FileSystems-Main:E2fsprogs>=1.47.0
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Openrc
@@ -76,12 +81,14 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Mit-Krb5kadmind-Init.d
+
     name: mit-krb5kdc
     stage: Default
     activation: Manual
     option: Openrc
     definitions:
         Openrc: Work/Mit-Krb5kdc-Init.d
+
     name: mit-krb5kpropd
     stage: Default
     activation: Manual

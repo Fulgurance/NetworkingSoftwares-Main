@@ -12,9 +12,13 @@ DEPENDENCIES
     @BaseLibraries-Main:Libgudev>=238
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
+
     @BaseLibraries-Main:Libgudev>=238
+
     @ProgrammingTools-Main:Binutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Ninja
 OPTIONS
     name: Elogind

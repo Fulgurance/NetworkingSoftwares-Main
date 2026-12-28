@@ -49,7 +49,9 @@ FILES
         editable: false
     includes:
         keyword: include
+
         keyword: includedir
+
         keyword: module
     creatable: true
     entries:

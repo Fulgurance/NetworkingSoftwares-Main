@@ -21,7 +21,9 @@ FILES
     allowEmpty: false
     includes:
         keyword: conf-file
+
         keyword: conf-dir
+
         keyword: conf-script
     creatable: true
     entries:

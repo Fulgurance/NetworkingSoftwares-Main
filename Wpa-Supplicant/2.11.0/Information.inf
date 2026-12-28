@@ -12,17 +12,27 @@ DEPENDENCIES
     @NetworkingLibraries-Main:Libnl>=3.7.0
 BUILDDEPENDENCIES
     @NetworkingLibraries-Main:Libnl>=3.7.0
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
+
     CONFIG_WIRELESS
+
     CONFIG_CFG80211
+
     CONFIG_MAC80211
+
     CONFIG_NETDEVICES
+
     CONFIG_WLAN
 OPTIONS
     name: Openrc

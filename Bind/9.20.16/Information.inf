@@ -12,10 +12,15 @@ DEPENDENCIES
     @BaseLibraries-Main:Libuv>=1.46.0
 BUILDDEPENDENCIES
     @BaseLibraries-Main:Libuv>=1.46.0
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Json-C

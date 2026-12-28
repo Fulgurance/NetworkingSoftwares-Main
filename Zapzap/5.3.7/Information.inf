@@ -10,19 +10,31 @@ WEBSITE
     https://github.com/rafatosta/zapzap
 DEPENDENCIES
     @ProgrammingTools-Main:Setuptools
+
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
+
     @PythonLibraries-Main:PyQt6
+
     @PythonLibraries-Main:PyQt6-WebEngine
+
     @PythonLibraries-Main:Dbus-Python
+
     @PythonLibraries-Main:Python-Gettext
+
     @PythonLibraries-Main:PyQt6-Sip>=13.8.0
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Setuptools
+
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
+
     @PythonLibraries-Main:PyQt6
+
     @PythonLibraries-Main:PyQt6-WebEngine
+
     @PythonLibraries-Main:Dbus-Python
+
     @PythonLibraries-Main:Python-Gettext
+
     @PythonLibraries-Main:PyQt6-Sip>=13.8.0
 ALLOWEDLOCALTOOLS
     name: Setup
@@ -35,6 +47,7 @@ ALLOWEDARGUMENTS
     tool: Setup
     sequence: build
     phases: Build
+
     tool: Setup
     sequence: install --root ${stagedPath} --install-scripts /usr/bin --single-version-externally-managed
     phases: PrepareInstallation
