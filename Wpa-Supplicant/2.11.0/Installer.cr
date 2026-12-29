@@ -1,11 +1,5 @@
 class Target < ISM::Software
 
-    def prepare
-        @buildDirectory = true
-        @buildDirectoryNames["MainBuild"] = "wpa_supplicant"
-        super
-    end
-
     def configure
         super
 
@@ -39,14 +33,14 @@ class Target < ISM::Software
         CONFIG_CTRL_IFACE_DBUS_NEW=#{option(name: "Dbus") ? "y" : "n"}
         CONFIG_CTRL_IFACE_DBUS_INTRO=#{option(name: "Dbus") ? "y" : "n"}
         CODE
-        writeFile(path: "#{buildPath}/.config",data: configData)
+        writeFile(path: "#{inSourceBuildPath}/wpa_supplicant/.config",data: configData)
     end
 
     def build
         super
 
         runMakeCommand( arguments:  "BINDIR=/usr/sbin LIBDIR=/usr/lib",
-                    path:       buildPath)
+                    path:       "#{inSourceBuildPath}/wpa_supplicant")
     end
 
     def prepareInstallation
@@ -54,23 +48,23 @@ class Target < ISM::Software
 
         createDirectory(path: "#{stagedPath}usr/sbin")
 
-        moveFile(   path: "#{buildPath}/wpa_cli",
+        moveFile(   path: "#{inSourceBuildPath}/wpa_supplicant/wpa_cli",
                     newPath: "#{stagedPath}usr/sbin/wpa_cli")
 
-        moveFile(   path: "#{buildPath}/wpa_passphrase",
+        moveFile(   path: "#{inSourceBuildPath}/wpa_supplicant/wpa_passphrase",
                     newPath: "#{stagedPath}usr/sbin/wpa_passphrase")
 
-        moveFile(   path: "#{buildPath}/wpa_supplicant",
+        moveFile(   path: "#{inSourceBuildPath}/wpa_supplicant/wpa_supplicant",
                     newPath: "#{stagedPath}usr/sbin/wpa_supplicant")
 
         if option(name: "Dbus")
             createDirectory(path: "#{stagedPath}usr/share/dbus-1/system-services")
             createDirectory(path: "#{stagedPath}etc/dbus-1/system.d")
 
-            moveFile(   path: "#{buildPath}/dbus/fi.w1.wpa_supplicant1.service",
+            moveFile(   path: "#{inSourceBuildPath}/wpa_supplicant/dbus/fi.w1.wpa_supplicant1.service",
                         newPath: "#{stagedPath}usr/share/dbus-1/system-services/fi.w1.wpa_supplicant1.service")
 
-            moveFile(   path: "#{buildPath}/dbus/dbus-wpa_supplicant.conf",
+            moveFile(   path: "#{inSourceBuildPath}/wpa_supplicant/dbus/dbus-wpa_supplicant.conf",
                         newPath: "#{stagedPath}etc/dbus-1/system.d/wpa_supplicant.conf")
         end
 

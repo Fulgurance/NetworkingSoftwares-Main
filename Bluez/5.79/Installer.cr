@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         runAutoreconfCommand(   arguments: "-fiv",
-                                path: buildPath)
+                                path: sourcePath)
     end
 
     def configure
@@ -17,25 +17,25 @@ class Target < ISM::Software
                                  --enable-library        \
                                  --disable-manpages      \
                                  --disable-systemd",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}/etc/bluetooth")
         createDirectory(path: "#{stagedPath}/usr/sbin")
 
-        copyFile(   path: "#{buildPath}/src/main.conf",
+        copyFile(   path: "#{inSourceBuildPath}/src/main.conf",
                     targetPath: "#{stagedPath}/etc/bluetooth/main.conf")
 
         createSymlink(   target: "../libexec/bluetooth/bluetoothd",

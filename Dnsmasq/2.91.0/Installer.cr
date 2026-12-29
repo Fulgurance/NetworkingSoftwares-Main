@@ -4,14 +4,14 @@ class Target < ISM::Software
         super
 
         runMakeCommand( arguments: "PREFIX=/usr",
-                    path: buildPath)
+                    path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "PREFIX=/usr DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}etc/conf.d")
 

@@ -12,23 +12,15 @@ DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 BUILDDEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
-
     CONFIG_INET
-
     CONFIG_TTY
-
     CONFIG_UNIX98_PTYS
 OPTIONS
     name: Openrc
@@ -76,3 +68,6 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Sshd-Init.d
+ADDITIONALSOURCES
+    file: Sshd-Init.d
+    option: Openrc

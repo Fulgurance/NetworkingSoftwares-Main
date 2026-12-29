@@ -1,10 +1,5 @@
 class Target < ISM::Software
 
-    def prepare
-        @buildDirectory = true
-        super
-    end
-    
     def configure
         super
 
@@ -13,7 +8,7 @@ class Target < ISM::Software
                                     -DCMAKE_INSTALL_DOCDIR=/usr/share/doc/#{versionName}    \
                                     -Wno-dev                                                \
                                     -G Ninja                                                \
-                                    ..",
+                                    #{sourcePath}",
                         path:       buildPath)
     end
     

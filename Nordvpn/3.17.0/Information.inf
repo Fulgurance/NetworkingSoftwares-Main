@@ -10,7 +10,6 @@ WEBSITE
     https://nordvpn.com/
 DEPENDENCIES
     @SystemGroups-Main:Nordvpn>=0.1.0
-
     @NetworkingSoftwares-Main:NetworkManager>=1.44.0(Openvpn)
 BUILDDEPENDENCIES
     @NetworkingSoftwares-Main:NetworkManager>=1.44.0(Openvpn)
@@ -31,3 +30,6 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Nordvpn-Init.d
+ADDITIONALSOURCES
+    file: Nordvpn-Init.d
+    option: Openrc

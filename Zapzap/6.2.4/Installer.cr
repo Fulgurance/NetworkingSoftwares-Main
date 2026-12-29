@@ -5,7 +5,7 @@ class Target < ISM::Software
 
         runLocalTool(name: "Setup",
                      arguments: "build",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -13,11 +13,11 @@ class Target < ISM::Software
 
         runLocalTool(name: "Setup",
                      arguments: "install --root #{stagedPath} --install-scripts /usr/bin --single-version-externally-managed",
-                     path: buildPath)
+                     path: inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}/usr")
 
-        moveFile(   path:       "#{buildPath}/share",
+        moveFile(   path:       "#{inSourceBuildPath}/share",
                     newPath:    "#{stagedPath}/usr/share")
 
     end

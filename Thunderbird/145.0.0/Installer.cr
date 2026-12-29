@@ -29,7 +29,7 @@ class Target < ISM::Software
         ac_add_options --with-system-zlib
         ac_add_options --without-wasm-sandboxed-libraries
         CODE
-        writeFile(path: "#{buildPath}/mozconfig",data: mozconfigData)
+        writeFile(path: "#{sourcePath}/mozconfig",data: mozconfigData)
     end
     
     def configure
@@ -37,7 +37,7 @@ class Target < ISM::Software
 
         runLocalTool(name: "Mach",
                      arguments: "configure",
-                     path: buildPath,
+                     path: inSourceBuildPath,
                      environment: {   "CC" => "#{get(variable: "LLVM_DIR")}/bin/clang",
                                                 "CXX" => "#{get(variable: "LLVM_DIR")}/bin/clang++",
                                                 "CLANG_PATH" => "#{get(variable: "LLVM_DIR")}/bin/clang",
@@ -49,7 +49,7 @@ class Target < ISM::Software
 
         runLocalTool(name: "Mach",
                      arguments: "build",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -57,7 +57,7 @@ class Target < ISM::Software
 
         runLocalTool(name: "Mach",
                      arguments: "install",
-                     path: buildPath,
+                     path: inSourceBuildPath,
                      environment: {"DESTDIR" => "#{stagedPath}"})
 
         createDirectory(path: "#{stagedPath}usr/share/applications")

@@ -12,19 +12,13 @@ DEPENDENCIES
     @SystemUsers-Main:Dhcpcd>=0.1.0
 BUILDDEPENDENCIES
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
-
     CONFIG_INET
-
     CONFIG_PACKET
 OPTIONS
     name: Openrc
@@ -57,3 +51,6 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Dhcpcd-Init.d
+ADDITIONALSOURCES
+    file: Dhcpcd-Init.d
+    option: Openrc

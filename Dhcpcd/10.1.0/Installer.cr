@@ -10,20 +10,20 @@ class Target < ISM::Software
                                  --dbdir=/var/lib/dhcpcd         \
                                  --runstatedir=/run              \
                                  --privsepuser=dhcpcd",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}var/lib/dhcpcd")
 

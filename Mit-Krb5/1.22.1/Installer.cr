@@ -1,12 +1,5 @@
 class Target < ISM::Software
 
-    def prepare
-        @buildDirectory = true
-        @buildDirectoryNames["MainBuild"] = "src"
-
-        super
-    end
-
     def configure
         super
 
@@ -19,20 +12,20 @@ class Target < ISM::Software
                                  --with-system-ss            \
                                  --with-system-verto=no      \
                                  --enable-dns-for-realm",
-                     path: buildPath)
+                     path: "#{inSourceBuildPath}/src")
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: "#{inSourceBuildPath}/src")
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       "#{inSourceBuildPath}/src")
 
         createDirectory(path: "#{stagedPath}etc/conf.d")
 

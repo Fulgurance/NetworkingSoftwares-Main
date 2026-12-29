@@ -3,13 +3,13 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        moveFile(   path:       "#{buildPath}/etc",
+        moveFile(   path:       "#{inSourceBuildPath}/etc",
                     newPath:    "#{stagedPath}/etc")
 
-        moveFile(   path:       "#{buildPath}/usr",
+        moveFile(   path:       "#{inSourceBuildPath}/usr",
                     newPath:    "#{stagedPath}/usr")
 
-        moveFile(   path:       "#{buildPath}/var",
+        moveFile(   path:       "#{inSourceBuildPath}/var",
                     newPath:    "#{stagedPath}/var")
 
     end
