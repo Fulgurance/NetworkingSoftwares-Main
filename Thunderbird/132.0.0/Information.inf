@@ -70,7 +70,7 @@ ALLOWEDLOCALTOOLS
     interpreter: Python
     location: Source
     path: mach
-    phases: Configure Build PrepareInstallation
+    phases: Configure, Build, PrepareInstallation
 ALLOWEDARGUMENTS
     tool: Mach
     sequence: configure

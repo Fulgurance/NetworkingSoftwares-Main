@@ -30,7 +30,7 @@ ALLOWEDLOCALTOOLS
     interpreter: Python
     location: Source
     path: setup.py
-    phases: Build PrepareInstallation
+    phases: Build, PrepareInstallation
 ALLOWEDARGUMENTS
     tool: Setup
     sequence: build
