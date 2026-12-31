@@ -36,3 +36,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --sysconfdir=/etc
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

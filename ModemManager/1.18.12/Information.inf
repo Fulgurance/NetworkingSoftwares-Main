@@ -71,3 +71,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --disable-maintainer-mode --with-systemd-journal=no --with-systemd-suspend-resume --enable-introspection={{yes|no}} {{--with-mbim|--without-mbim}} {{--with-qmi|--without-qmi}}
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

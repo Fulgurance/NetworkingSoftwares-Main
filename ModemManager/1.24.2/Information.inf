@@ -60,3 +60,5 @@ OPTIONS
         @ProgrammingLanguages-Main:Vala>=0.56.11
     buildDependencies:
         @ProgrammingLanguages-Main:Vala>=0.56.11
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

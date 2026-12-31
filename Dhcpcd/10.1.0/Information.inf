@@ -54,3 +54,5 @@ SERVICES
 ADDITIONALSOURCES
     file: Dhcpcd-Init.d
     option: Openrc
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

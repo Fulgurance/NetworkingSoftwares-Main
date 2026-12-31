@@ -39,3 +39,5 @@ OPTIONS
 NOTICES
     title: Packet capture
     description: Add the user to the [group]wireshark[/group] group
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

@@ -80,3 +80,5 @@ SERVICES
 ADDITIONALSOURCES
     file: Bluetooth-Init.d
     option: Openrc
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

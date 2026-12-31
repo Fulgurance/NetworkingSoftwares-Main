@@ -167,3 +167,5 @@ SERVICES
 ADDITIONALSOURCES
     file: NetworkManager-Init.d
     option: Openrc
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild
